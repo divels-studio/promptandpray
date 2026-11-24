@@ -287,3 +287,6 @@ Durable knowledge lives in `dev/backlogs/` (layout: `.claude/aiwf-native/doctrin
 development history).
 
 - `MEMORY.md` index lines stay one short line each. (operator rule 2026-10-04)
+- **Deferred items leave the archive** (operator rule 2026-11-24). Archiving a plan moves every open item of its
+  `DECISIONS.md` § Deferred into `dev/backlogs/ROADMAP.md` - one line each on the plan's entry, with the condition that brings
+  it back and a pointer; an archived plan is never the only home of an open item. (product)
