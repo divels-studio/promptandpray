@@ -137,6 +137,14 @@ Write `<plansDir>/drafts/<ABBR>/DECISIONS.md` with the operator:
   assumption. Engineering choices are the COO's: they are decisions with a one-line why, never
   questions.
 
+**What the user sees - before the planner.** When the plan changes what the product's user sees
+or does, the COO shows the operator its shape before the planner is dispatched, in a dialog
+(rule 9) that carries at least one real alternative and what each costs - what the user does
+differently, how many tickets (`ORCHESTRATOR.md` § The operator does not arbitrate engineering
+decisions). His answer is a decision carrying his words. **Its suppression dual:** a plan that
+changes nothing the user sees asks nothing;
+a shape the operator already set in his own words for this plan is cited, not asked again.
+
 When the section reads `None.`, go on.
 
 ## Step 4 - The planner
@@ -199,6 +207,17 @@ as new, and the Writer's own first run of the tests it adds, seen failing, is it
 § Tests). A command that cannot run goes back to the live planner and the folder is stamped again;
 the auditor never pays for it.
 
+**What the plan decided for the operator - before the paid pass.** Every decision about what the
+user sees, does or loses that carries neither the operator's words nor a dialog answer - the COO's
+in `DECISIONS.md`, the planner's in a ticket or
+among its questions (its handoff, items 4 and 6) - is put to him before the readiness pass, in
+dialogs (rule 9), the choice made first and its alternative beside it. His answer is written into
+the decision - a new one where the question had none - an answer that changes or adds a behaviour
+goes to the live planner, and the folder is stamped again. How
+the agreed thing is built is never on the list. **Its suppression dual:** when there is none, the
+plan's `readiness/<ABBR>/ledger.md`
+says so in one line and nothing is asked.
+
 ## Step 6 - One readiness pass, triage, approval, landing
 
 **Resolve the row.** Run the resolver of `/pnp:review` Step 0b with the class `plan`; `$row.passes`
@@ -232,8 +251,8 @@ The brief path, the background run, the session file and the resume policy are `
 (codex branch); pass 1 is always cold. A Claude-hosted plan row dispatches the `reviewer` agent with
 the same brief - `/pnp:review` Step 3 (claude branch). The wrapper's stdout is the final message,
 and the same bytes stand in its `-o` file, `<same stem as the log>.last.txt`, beside the log its
-`codex-review: log <path>` stderr line names: read THAT file with Grep - the `^BLOCKERS:` line and the
-table rows - never whole, and never redirect the wrapper's stdout inside PowerShell (Windows
+`codex-review: log <path>` stderr line names: read THAT file with Grep - the `^BLOCKERS:` line, the
+table rows and, on a delta pass, every `outside the delta:` line - never whole, and never redirect the wrapper's stdout inside PowerShell (Windows
 PowerShell 5.1 re-encodes a redirected stream as UTF-16LE).
 
 **Triage.** Write `<plansDir>/readiness/<ABBR>/round-<N>.md`: one header line (engine, model, cold or
@@ -247,31 +266,58 @@ VERBATIM, plus a `disposition` column the COO fills per row - `fixed` / `rejecte
 dropped like INFO, with no revision counted; a notes-only handoff to the live planner is no counted
 revision). INFO rows never trigger a revision. A row that disputes a recorded decision
 or a design choice the operator approved is `asked` - it goes to the operator in plain words, not
-into a revision.
+into a revision. An `asked` row is answered by the operator: the COO writes the answer into the
+decision and beside the row, and a behaviour it changes
+goes to the live planner with the revision, before the approval. The answer settles the choice; a
+loss the row names stays the row's until the revised plan removes it or the answer shows it is not
+there. An `outside the delta:`
+line is written under the round file's table, uncounted, and settled like an out-of-scope finding
+(`ORCHESTRATOR.md` § Out-of-scope failures found during work),
+its destination asked with the approval report.
 
 **Revision.** The live planner revises over the round file (Step 5); the COO re-stamps
 (Step 5). At most 2 revisions. A revision that does not reduce the count of carried OPEN rows stops
 the cycle and goes to the operator with the numbers; a blocker born of added scope is named
 separately, never counted as carried.
 
+**The result is reported by kind, never by its total.** After a pass the COO tells the operator,
+in this order: the rows on the structure - `data`, `access`, `migration`, `race` - each in one
+clause; the product questions - the `decision` rows about what the user sees, does or loses -
+which reach him as dialogs; the rows of behaviour and proof - `user`, `proof` - with the
+`decision` rows about how the thing is built, which are the COO's (`ORCHESTRATOR.md` § The
+operator does not arbitrate engineering decisions), as one count, which the planner closes in the
+revision. The total is not a verdict on the plan: a pass at full depth returns another batch on
+every cold read, so the count measures the auditor's depth, not the plan. A further pass is
+offered only on the two triggers of **Pass economy**, in one sentence naming the trigger and its
+rows, never on the count; the pass offered is the delta pass - over those rows and what their
+revision touched, on the readiness brief's delta form, resumed where the host resumes a session
+(`/pnp:review` Step 3) - never a second cold read of the whole plan. **Its suppression dual:** a
+pass the operator asks for in his own words runs as he asks - the cost gate is his; a restarted
+count (**Pass economy**) is cold by its own rule.
+
 **Pass 2 - only on the operator's own word, and only when** pass 1 returned a BLOCKER that
 reverses a decision the operator made (a `D-NN` carrying the operator's words or a dialog answer;
-`plan.md` § Plan readiness review), or the COO names a risk (security, tenancy, concurrency, transactions) after a substantive
+`plan.md` § Plan readiness review), or the COO names a risk - security, tenancy, concurrency,
+transactions: the `data`, `access`, `migration` and `race` rows - after a substantive
 revision, and `$row.passes` is at least 2. Ask for it in one sentence naming the trigger. Its brief
 carries `round-1.md` verbatim - findings and dispositions - and requires every NEW finding to declare
 why pass 1 could not see it (`ticket.md` § Fail aggregation). A resumed pass 2 needs that word
-too and its compensations (`/pnp:review` Step 3).
+too and its compensations (`/pnp:review` Step 3). A pass the COO offers uses the brief's delta form;
+a pass the operator asks for cold, and a restarted count, use the whole-plan form.
+A pass beyond the second, on the operator's own word, fills the same block from the preceding round
+file - it carries every row still open -
+and the REVISED slot from the current revision.
 
 **Approval.** Report to the operator in a few lines: the declared ticket count and its reason, the
 tickets and their order, the COO tier of each ticket (its `COO: <model> - because <check>` line),
-the passes run with their BLOCKER counts and dispositions, what is deferred, and the folder path -
+the passes run, each with its BLOCKER rows by kind and their dispositions, what is deferred, and the folder path -
 never the plan itself.
 Wait for the approval word.
 
 **Measurements - on the approval.** Write into the index `<plansDir>/drafts/<ABBR>/PLAN_<ABBR>.md` a
 section `## Measurements` with one row:
 
-`| pnp-measure | plan | <ABBR> | planned by: COO <model> <effort or -> / planner <model> <effort> | readiness passes <n> | revisions <n> | pass 1: loss named <n> / no loss named <n> / rejected <n> | auditor tokens <as the round headers print them> | research and planner agents <tokens as their completion reports print them> |`
+`| pnp-measure | plan | <ABBR> | planned by: COO <model> <effort or -> / planner <model> <effort> | readiness passes <n> | revisions <n> | pass 1: loss named <n> (data <n>, access <n>, migration <n>, race <n>, user <n>, decision <n>, proof <n>) / no loss named <n> / rejected <n> | auditor tokens <as the round headers print them> | research and planner agents <tokens as their completion reports print them> |`
 
 The COO fills them from figures it already holds; an unknown figure is `-`, never asked. The pass-1
 kinds come from the round file: a BLOCKER row disposed `note` (Triage above) counts as "no loss named".

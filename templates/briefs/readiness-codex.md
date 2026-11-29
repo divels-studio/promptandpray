@@ -13,7 +13,8 @@ one of them cannot ship alone without a loss, otherwise INFO; can every acceptan
 written and fail; are the branch and Git prerequisites valid; does
 every consumer of a changed surface move with it - the auditor runs the index's grep and compares
 the count; a set missing or a count off is INFO unless a production reader the change breaks is
-missed - then a BLOCKER of class 1, named by its loss; does RESEARCH.md carry read / lock / write
+missed - then a BLOCKER of class 1, named by its loss, unless the project's compile or type-check
+step reports the break - then INFO; does RESEARCH.md carry read / lock / write
 rows for every function whose write order, lock or statement set the plan changes, and one sentence
 naming the statements for a write that only carries one more column or value through existing
 statements (a later write in the same transaction that nobody opened is a finding). Classes 8 and
@@ -21,15 +22,25 @@ statements (a later write in the same transaction that nobody opened is a findin
 re-audited.
 
 <pass 2 only - delete on pass 1:
+<delta pass only - delete on pass 1 and on a cold later pass:
+THIS IS A DELTA PASS. The first paragraph's "every file of the folder",
+YOUR TASK's "the complete plan" and the stop condition below do not apply. Read from disk only the carried rows below, the text their revision changed and the
+consumers of what that text changes; stop when those are read.
+REVISED: <COO-filled - the files and sections the revision changed>. A finding outside that scope
+is no row: name it in one line under the table, after "outside the delta:", uncounted.>
 YOUR PASS-1 FINDINGS, carried verbatim with the COO's disposition (also the file
 <plansDir>/readiness/<ABBR>/round-1.md):
 <the table of round-1.md, verbatim>
-For each pass-1 BLOCKER: CLOSED if the revised text really carries the property, OPEN with evidence
+For each pass-1 BLOCKER: CLOSED if the revised text really carries the property, or if the
+operator's answer written beside an `asked` row shows the loss is not there; OPEN with evidence
 if not - a disposition that only names a worklist item is CLOSED only if that item's text carries
 the property. A pass-1 BLOCKER disposed `note: land` or `note: drop` is marked NOTED, never OPEN,
 and is counted in neither CLOSED nor OPEN. Every NEW finding declares in its evidence cell why
 pass 1 could not see it: "origin: born of the revision" or "origin: a fact pass 1 did not open"; a new finding without that origin is
-a contract violation, reported separately below the table.>
+a contract violation, reported separately below the table.
+A pass after the second runs on this same block: the preceding pass's round file and table stand
+where round-1.md and its table stand, "the preceding pass" where "pass 1" stands,
+and that table carries every row still open from the passes before it.>
 
 TEST POLICY: <the path of the project's overrides document and its section "Test policy", plus any
 document that section names - or `none` when the project carries no such section>
@@ -65,7 +76,16 @@ accepted: a wrong command is caught when the ticket runs, with the code audit be
 **Its suppression dual:** a finding of form whose consequence IS a loss - a step order that fails a
 migration, a pointer that sends the Writer to the wrong file, a production reader the change
 breaks - is a blocker, named by that loss; a test the change breaks is a note at readiness, because
-it fails at the run. Nothing here lowers the floor (§ The project's test policy and the auditor) or
+it fails at the run. At readiness two more findings are notes, because each is caught later at no
+loss. A proof the ticket has yet to write - the plan's description of a new test whose assertion
+could stay green, or that probes another object - is judged at the code pass, where the test
+exists; the planner lands the sharper description as a note. A break the project's own compile or
+type-check step reports - a type that does not admit a new value, a caller that does not pass a new
+argument, a removed field a caller still reads - stops the Writer's first run. Neither reaches: a
+floor behaviour for which the plan names no proof at all; an existing test the plan relies on as its
+proof; a proof no in-scope surface can observe (`ticket.md` § Proof-surface feasibility); a reader
+that breaks only when the product runs; a project whose verify commands carry no compile or
+type-check step. Nothing here lowers the floor (§ The project's test policy and the auditor) or
 the dual of § Test findings on confirmed code: at the code pass, a test that failed, a test skipped
 or narrowed to get green, and a VERIFY row or project verify command that was not run stay
 blockers; a missing red run is not one (§ Test quality), whatever the ticket or the brief demands.
@@ -73,6 +93,10 @@ blockers; a missing red run is not one (§ Test quality), whatever the ticket or
 INFO never causes a revision. Out of scope: wording, formatting, `file:line` precision in explaining
 context, the size of the prose, and the design choices the decisions record as the operator's. The
 hint column is a hint; the finding is the property.
+At readiness "a decision left to the Writer" includes a decision about what the user sees, does or
+loses that the decisions do not record as the operator's - his words or a dialog answer: a
+`decision` row, which the COO disposes `asked`. A design choice the decisions do record as the
+operator's stays out of scope.
 
 Wording, formatting and `file:line` precision are INFO, never BLOCKER. The test for a row: executed
 exactly as written, what does the product, its data or its user lose - or what must the Writer
@@ -88,23 +112,37 @@ whatever their count:
 - an acceptance command that cannot run as written;
 - a closing-grep set missing where no consumer is missed;
 - read / lock / write rows missing for a write whose order, lock and statements do not change;
-- the form of a table, a row or a record.
+- the form of a table, a row or a record;
+- the described assertion of a test the ticket has yet to write, which could stay green;
+- a break the project's compile or type-check step reports.
 A pass that returns zero INFO over a plan carrying any of the above has misfiled them as BLOCKERs.
 
 OUTPUT SHAPE - exactly this and nothing else:
 
 | id | class | property the plan must have | evidence | hint |
 |---|---|---|---|---|
-| B1 | BLOCKER | Class <n>: ... | file:line; ... | ... |
+| B1 | BLOCKER <loss word> | Class <n>: ... | file:line; ... | ... |
 | I1 | INFO | ... | file:line | ... |
 
 BLOCKERS: <n> INFO: <m>
-<pass 2 adds: CLOSED: <k> OPEN: <j> - n counts NEW blockers, j the pass-1 blockers still OPEN>
+<pass 2 and every later pass add: CLOSED: <k> OPEN: <j> - n counts NEW blockers, j the carried blockers still OPEN>
+<a delta pass adds, under the counts, one line per finding outside its scope: outside the delta: ...>
+
+The class cell of a BLOCKER row carries, after the word BLOCKER,
+ONE loss word from this list and no other: `data` (stored data or money wrong), `access` (an access,
+tenancy or permission hole), `migration`, `race` (a race or a lock order that loses, duplicates or
+deadlocks a write), `user` (something the user sees wrong or cannot do), `decision` (a decision left
+to the Writer, or one about what the user sees that the decisions do not record as the operator's),
+`proof`. A row that fits none of them names no loss: it is INFO. A row that
+names more than one loss carries the first that applies in this order - `data`, `access`,
+`migration`, `race`, `decision`, `user`, `proof` - so a loss on the structure is never filed under
+behaviour.
 
 STOP CONDITION. Stop when every file of the folder has been read from disk, every ticket has been
 read against the tree it names, and the consumers of every surface the plan changes have been
 searched.
 
-RISK THRESHOLD. A BLOCKER (or, on pass 2, an OPEN row) blocks the landing; INFO does not.
+RISK THRESHOLD. A BLOCKER (or, on pass 2 and every later pass, an OPEN row) blocks the landing;
+INFO does not.
 
 Read-only: report; do not edit anything.

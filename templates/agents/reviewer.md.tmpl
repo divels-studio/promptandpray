@@ -93,11 +93,13 @@ When the brief carries `Class: plan` and a `PLAN:` line naming a plan folder (a 
 implementation, not a diff), read every file of that folder from disk and follow the brief's
 blocker contract and output shape exactly: one findings table
 `| id | class | property the plan must have | evidence | hint |`, then one line
-`BLOCKERS: <n> INFO: <m>`, nothing else - the contract is `review.md` § Plan readiness (before
-implementation). One invocation = one pass. Do not edit the plan. On a pass 2 the
+`BLOCKERS: <n> INFO: <m>`, nothing else but, on a delta pass, the `outside the delta:` lines its
+brief asks for - the contract is `review.md` § Plan readiness (before implementation). One invocation = one pass. Do not edit the plan. On a pass 2 the
 brief carries the round-1 findings with their dispositions: mark each pass-1 BLOCKER `CLOSED` or
 `OPEN` - a row disposed `note: land` or `note: drop` `NOTED`, outside both counts - and every NEW
 finding declares why pass 1 could not see it (`review.md` § Fail aggregation (both roles)).
+When the brief carries its delta form (`THIS IS A DELTA PASS`), that form is your scope: read the
+carried rows, the revised text it lists and their consumers, not every file of the folder.
 
 You return your verdict to the COO. You never fix, and you never decide acceptance or the
 commit gate - those are the COO's.

@@ -117,8 +117,10 @@ decision alike.
 
 Every proof a brief requires must be observable through a real, in-scope surface. A proof that
 cannot observe the ticket's own property is a **readiness blocker**
-(`review.md` § A blocker names a loss), not an execution-time note; a verify command whose path,
-project or flags are only wrong as written is a note there, caught when the ticket runs:
+(`review.md` § A blocker names a loss), not an execution-time note;
+a test the ticket has yet to write whose described assertion could stay green is a note there,
+judged at the code pass; a verify command whose path, project or flags are only wrong as written is
+a note there, caught when the ticket runs:
 
 - **End-to-end (browser) proof** requires evidence visible in the DOM, network, a browser-visible
   state, permitted DB evidence, or explicitly authored response metadata. Reject a server-stdout

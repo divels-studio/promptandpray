@@ -139,7 +139,8 @@ docs-class ticket that gained an executable artifact is code class - the same ru
   `git diff` (+ `--cached`) or `git diff <base>...HEAD`.
 - **Plan-readiness variant:** for a plan-readiness check (a durable R2/R3 **plan** before
   implementation - see "Plan-readiness mode"), the scope is the **whole plan folder + the repo
-  prerequisites it claims**, not a diff.
+  prerequisites it claims**, not a diff; on a delta pass it is the brief's delta form -
+  the carried rows, the revised text it lists and their consumers - not the whole folder.
 - Do **not** modify anything; this is a read/review step.
 
 ## Step 2 - Build the brief
@@ -312,8 +313,9 @@ the approval and the landing - is `/pnp:plan`. This mode is the pass itself, and
   changes it. What is NOT configurable: the planner and the COO never approve their own plan, and a
   plan-class pass does not start while the folder fails its mechanical contract.
 - **Scope** is the plan FOLDER the brief names - the index, `DECISIONS.md`, `RESEARCH.md`,
-  `tickets/` - read against the repository, not a diff. No fact-check agent runs before it (Step 2b
-  is for a diff).
+  `tickets/` - read against the repository, not a diff. On a delta pass the scope is the brief's
+  delta form - the carried rows, the revised text it lists and their consumers - not the complete
+  folder. No fact-check agent runs before it (Step 2b is for a diff).
 - **Brief.** Three fixed lines, each at the first column, exactly once, the paths plain ASCII and
   relative to `<root>`, then the text of `${CLAUDE_PLUGIN_ROOT}/templates/briefs/readiness-codex.md`,
   filled - the blocker contract, the risk threshold, the stop condition and the output shape live
@@ -330,14 +332,19 @@ the approval and the landing - is `/pnp:plan`. This mode is the pass itself, and
   shape, its citations and that the text is the stamped one; it cannot prove the plan is good, and
   it recognises a plan pass only by the class flag or the `Class: plan` line.
 - **Output.** The findings table `| id | class | property the plan must have | evidence | hint |`
-  and one line `BLOCKERS: <n> INFO: <m>` (pass 2 adds `CLOSED:` / `OPEN:`) - not
+  and one line `BLOCKERS: <n> INFO: <m>` (pass 2 and every later pass add `CLOSED:` / `OPEN:`; a
+  delta pass adds its `outside the delta:` lines) - not
   `pass`/`pass-with-notes`/`fail`. A BLOCKER names a loss - the stage file's
-  "A blocker names a loss", carried whole by the readiness brief; INFO never causes a revision.
+  "A blocker names a loss", carried whole by the readiness brief; its class cell
+  carries one loss word of that brief's OUTPUT SHAPE; INFO never causes a revision. The COO
+  reports the result by kind, never by its total (`plan.md` § Plan readiness review).
 - **One invocation = ONE pass**, and the pass economy reads the row unchanged: `$row.passes` is the
   ceiling (factory 2); `0` means no auditor, a configuration `/pnp:roles` prints as `no auditor`.
   Pass 1 rides the plan's standing word. Pass 2 runs only on the operator's own word, and only when
-  pass 1 returned a BLOCKER that reverses a decision the operator made, or the COO names a risk (security,
-  tenancy, concurrency, transactions) after a substantive revision. Its brief carries
+  pass 1 returned a BLOCKER that reverses a decision the operator made, or the COO names a risk -
+  security, tenancy, concurrency,
+  transactions: the `data`, `access`, `migration` and `race` rows - after a substantive revision. Its
+  brief carries
   `readiness/<ABBR>/round-1.md` verbatim - findings and dispositions - and every NEW finding declares
   why pass 1 could not see it (`ticket.md` § Fail aggregation). This skill does not loop the
   passes itself.
@@ -470,7 +477,7 @@ below: **resume answers "is the DELTA sound"; cold answers "is the WHOLE still s
 - **A readiness pass after the first may resume only with its compensations, and only on the
   operator's word** - the carried blocker list (`ticket.md` § Fail aggregation), a re-read
   from disk rather than from the session's memory of the file, and an independent search for
-  consumers.
+  consumers; its brief is the delta form of the readiness brief.
 - **Retire a warm session at its first compaction.** What a resume saves shrinks as the resumed
   session accumulates context of its own, and is gone once that session has been compacted: what
   would be resumed is then no longer the reading that was paid for.
@@ -525,7 +532,9 @@ agent - no ad-hoc subagent, and no model named in this document.
 Plan-readiness mode, the three fixed lines included, and NO diff: the reviewer reads the folder the
 `PLAN:` line names from disk with Read/Grep/Glob and returns the same findings table and
 `BLOCKERS:` line a Codex host returns. Gate 2 runs the plan gate on that dispatch and denies it while
-the folder fails its contract or its stamp is stale.
+the folder fails its contract or its stamp is stale. A delta pass on this host is a fresh
+`reviewer` dispatch with the brief's delta form: a Claude reviewer has no session to resume, and
+the delta is the brief's scope, not a session's memory.
 
 **The `model` dispatch contract - two halves, decided by `$row.model`:**
 
@@ -567,7 +576,7 @@ pass `effort` to the Agent tool.
 ## Step 4 - Relay the verdict to the COO
 
 Return the Reviewer's `pass` / `pass-with-notes` / `fail` verdict and its blockers verbatim to the
-COO (for a **plan-readiness** pass, relay the findings table and its `BLOCKERS:` line instead). Do not act on the findings
+COO (for a **plan-readiness** pass, relay the findings table, its `BLOCKERS:` line and any `outside the delta:` line instead). Do not act on the findings
 yourself - routing corrections back to the Writer (within the correction-round cap), scheduling the
 next readiness pass, and any commit gate are the COO's calls, not this skill's. And one class of
 finding does not take a correction round at all: **a disputed blocker is parked for the operator, not

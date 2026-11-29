@@ -4,6 +4,72 @@ All notable changes to PromptAndPray (`pnp`) are recorded here. The format follo
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow strict
 `MAJOR.MINOR.PATCH` as enforced by `scripts/update/validate-payload.mjs`.
 
+## [0.3.26] - 2026-11-29
+
+The product decisions reach the operator before a plan is audited, the readiness result is reported
+by kind, and two readiness findings become notes. Migration `0051_audit-kinds` re-renders the core
+`ORCHESTRATOR.md`, three stage files and, where it is recorded, the Reviewer agent, and carries one
+`note`. A Claude-hosted Reviewer whose agent file the update did not re-render is re-rendered by a
+`/pnp:roles --set` or `--reset` run. A plan row already written keeps its 0.3.25 cells, and a local
+rule of your own on the product dialog stays your own.
+
+### Added
+
+- **Product decisions before the plan's audit (AUDK-001)** - a shape of what the user sees - a
+  screen, a step, a document, a message - is never offered alone: the dialog carries at least one
+  real alternative and what each costs (`ORCHESTRATOR.md` § The operator does not arbitrate
+  engineering decisions).
+  - `/pnp:plan` Step 3 shows the shape to the operator before the planner is dispatched; Step 5 puts
+    to him, before the paid pass, every decision about what the user sees, does or loses that carries
+    neither his words nor a dialog answer.
+  - The planner's handoff gains item 6 - those choices, one line each - and its cap is ~30 lines.
+  - The readiness auditor files such an unrecorded decision as a `decision` row, which the COO
+    disposes `asked`.
+- **A delta form of the readiness brief (AUDK-001)** - a later pass the COO offers reads only the
+  carried rows, the text their revision changed and the consumers of that text, never the whole plan
+  cold again.
+  - A finding outside that scope is one uncounted `outside the delta:` line under the table, settled
+    like an out-of-scope finding.
+  - On a Claude-hosted Reviewer a delta pass is a fresh dispatch with the same form; a pass the
+    operator asks for cold, and a restarted count, use the whole-plan form.
+  - A pass after the second runs on the same block, filled from the preceding round file, and an
+    OPEN row blocks the landing on pass 2 and on every later pass.
+
+### Changed
+
+- **The readiness result is reported by kind, never by its total (AUDK-001)** - the class cell of a
+  BLOCKER row carries one loss word: `data`, `access`, `migration`, `race`, `user`, `decision` or
+  `proof`; a row that names more than one loss carries the first in the order `data`, `access`,
+  `migration`, `race`, `decision`, `user`, `proof`.
+  - After a pass the COO reports the rows on the structure, each in one clause, then the product
+    questions as dialogs, then the rows of behaviour and proof as one count (`plan.md` § Plan
+    readiness review).
+  - A further pass is offered only on the two triggers of Pass economy, as a delta pass, never on
+    the count.
+  - The approval report and the plan's `pnp-measure` row carry the pass-1 rows by kind, and the
+    core's summary rule follows.
+- **Two readiness findings are notes (AUDK-001)** - a proof the ticket has yet to write, judged at
+  the code pass, where the test exists; and a break the project's own compile or type-check step
+  reports, which stops the Writer's first run (`review.md` § A blocker names a loss).
+  - Neither note reaches - each stays judged as before: a floor behaviour for which the plan names no
+    proof at all, an existing test the plan relies on as its proof, a proof no in-scope surface can
+    observe, a reader that breaks only when the product runs, and a project whose verify commands
+    carry no compile or type-check step.
+  - The readiness brief's opening question on consumers follows: a missed production reader the
+    change breaks is INFO when the project's compile or type-check step reports the break.
+- **An `asked` row is closed by the operator's answer (AUDK-001)** - the COO writes the answer into
+  the decision and beside the row, and a behaviour it changes goes to the live planner with the
+  revision; a loss the row names stays open until the revised plan removes it or the answer shows it
+  is not there, and a later pass marks such a row CLOSED on either.
+
+### Fixed
+
+- **The class-16 pointer in `plan.md` (AUDK-001)** - the triage's cut question pointed at
+  `docs/READINESS_CLASSES.md` class 16 "under check 4", which is the dependency order; it now names
+  the class alone.
+
+Retires local rules: none
+
 ## [0.3.25] - 2026-11-24
 
 What an auditor may block on, what a plan writes down, and what the loop measures. Migration

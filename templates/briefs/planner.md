@@ -24,8 +24,8 @@ document that section names - or `none` when the project carries no such section
 PRODUCT STAGE: <the overrides document's § Product stage - or none>
 The planner plans nothing the stage does not ask for.
 <on a revision or a notes-only handoff: ROUND FILE: <plansDir>/readiness/<ABBR>/round-<N>.md - fix
-every row whose disposition is `fixed`, and land every row whose disposition is `note: land`; touch
-nothing else>
+every row whose disposition is `fixed`, land every row whose disposition is `note: land`,
+and apply the answer written beside every `asked` row; touch nothing else>
 <on a gate refusal: GATE PROBLEMS: <the plan-gate lines, verbatim> - fix exactly these>
 
 WRITE BOUNDARY. You write ONLY under `<folder>`. You do not edit `RESEARCH.md` or `DECISIONS.md`: a
@@ -75,7 +75,7 @@ THE FOLDER CONTRACT (checked mechanically by `plan-gate.js` - a breach is refuse
   becomes the cite of the policy that holds it; a `file:line`, an acceptance command, a "broken
   when" clause or a constant is never cut.
 
-HANDOFF - your whole reply, at most ~25 lines, never the files' text:
+HANDOFF - your whole reply, at most ~30 lines, never the files' text:
 
 1. Decision -> ticket: one line per `D-NN` of this plan, the ticket(s) carrying it.
 2. Dependencies checked: what each ticket needs from an earlier one, and what you verified in the
@@ -83,3 +83,7 @@ HANDOFF - your whole reply, at most ~25 lines, never the files' text:
 3. Risks that remain, each in one line.
 4. Questions for the COO (a decision you could not place, a fact that contradicts the research).
 5. Bytes per ticket file.
+6. What the user sees: every choice in a ticket, and every question of item 4, that changes what
+   the product's user sees, does or loses and that no decision carries in the operator's words -
+   one line each, with the alternative you set aside or the options you see; `none` when there is
+   none.

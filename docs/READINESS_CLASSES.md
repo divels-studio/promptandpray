@@ -17,7 +17,7 @@ grows with a release, never with a session.
 
 | # | class | the question to ask of every ticket |
 |---|---|---|
-| 1 | unread consumer | Which code reads the column, permission, command or contract this ticket changes - and has every one of those readers been opened? |
+| 1 | unread consumer | Which code reads the column, permission, command or contract this ticket changes - and has every one of those readers been opened? A reader the project's compile or type-check step reports is a note. |
 | 2 | library or hook behavior asserted from memory | Is every claim about what a library or a hook does verified in its code (the installed package, the hook source), not in a document or in recollection? |
 | 3 | closure / memo / lifecycle | What state does each touched function, memo or module capture, when is it recreated, and does the plan's change survive that lifecycle? |
 | 4 | concurrency / lock order | What happens when two callers run the changed path at once - which lock is taken first, and can the order invert anywhere else? |
@@ -25,7 +25,7 @@ grows with a release, never with a session.
 | 6 | data shape the read path already admits | Which shapes does the existing read path already accept - legacy rows, nulls, older formats - and does the change handle every one of them? |
 | 7 | identifier that does not exist | Does every file, function, key, flag, command and table the plan names exist in the tree today, or is it declared as created by this ticket? |
 | 8 | command not literal or cannot fail | Is every verification command runnable as written, and is there a named output that would mean broken? Read only what the plan itself introduces; the project's cited procedure is not re-audited. |
-| 9 | test that cannot prove (a mock stands in for the property) | Does each proof test exercise the property through the production path, or does a mock stand in for exactly what it claims to prove? |
+| 9 | test that cannot prove (a mock stands in for the property) | Does each proof test exercise the property through the production path, or does a mock stand in for exactly what it claims to prove? For a test the ticket has yet to write this is a note at readiness, judged at the code pass; an existing test the plan relies on and a proof no in-scope surface can observe keep the class. |
 | 10 | permission / render-gate consistency across surfaces | Where one surface gates or hides something, do all the other surfaces that reach the same thing gate it the same way? |
 | 11 | process order / actor | Is every step done by the actor allowed to do it, in an order where the state it assumes is the state the previous step leaves? Read only what the plan itself introduces; the project's cited procedure is not re-audited. |
 | 12 | open decision left to the Writer | What would the Writer still have to decide - a name, a layout, a flag, an order - that the plan does not fix? |
