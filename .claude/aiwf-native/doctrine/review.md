@@ -22,19 +22,21 @@ For durable R2 and all R3 plans, the Reviewer performs ONE read-only pass over t
 before execution approval, on the plan row of the audit table; when a second pass runs and what
 guards the first is `plan.md` § Plan readiness review.
 
-Read the complete folder against the tree and check only the six readiness checks of that section -
-the classes of `docs/READINESS_CLASSES.md` (class 15: for every write, the lock and what runs beside
-it). On a delta pass the scope is the brief's delta form - the carried rows, the revised text it
-lists and their consumers - not the complete folder.
+Read the agreed outcome, the ticket cut and the cited project boundaries, and check the material
+risks to stored data, money, access, migration or an existing user workflow - the assignment of the
+shipped readiness brief, within the six readiness checks of that section; implementation and test
+mechanics are the Writer's and the code review's. On a delta pass the scope is the brief's delta
+form - the carried rows, the revised text it lists and their consumers.
 
 **The blocker contract.** What a BLOCKER is and what is a NOTE - an INFO row here - is
 § A blocker names a loss; the shipped readiness brief carries that text and its INFO examples.
 INFO never causes a revision. Wording, formatting, `file:line` precision in explaining context and
 the design choices the decisions record as the operator's are out of scope; the hint is a hint,
-never the finding. At readiness "a decision left to the Writer" includes a decision about what the
-user sees, does or loses that the decisions do not record as the operator's - his words or a dialog
-answer: a `decision` row, which the COO disposes `asked`. A design choice the decisions do record
-as the operator's stays out of scope. The output is one findings table
+never the finding. At readiness "a decision left to the Writer" is a loss only where the choice
+changes what is saved, billed, disclosed, refused or available to the user; a label, a column's
+place or the reuse of an existing component is the Writer's. Such a choice that the decisions do not
+record as the operator's - his words or a dialog answer - is a `decision` row, which the COO
+disposes `asked`. A design choice the decisions do record as the operator's stays out of scope. The output is one findings table
 `| id | class | property the plan must have | evidence | hint |` and one line
 `BLOCKERS: <n> INFO: <m>`, nothing else (pass 2 adds `CLOSED: <k> OPEN: <j>`; a delta pass
 adds, under them, the `outside the delta:` lines its brief asks for). The class cell of a BLOCKER

@@ -58,14 +58,14 @@ scan-tier agents in a fresh context, BEFORE the first sentence of the plan: the 
 code does today, and the consumers and adjacent contracts of every touched surface, as pointers ->
 `DECISIONS.md`: numbered decisions, a Deferred list and Open Questions; an open question stops the
 cycle until the operator answers, and an unknown is never written down as an assumption -> where
-the plan changes what the user sees, its shape shown to the operator with an alternative and its
-cost, before the planner (`/pnp:plan` Step 3) -> the COO decides the plan's ticket count from the
+the plan makes a choice that changes what is saved, billed, disclosed, refused or available to the
+user, one conversation with the operator over the current screen or a concrete example, before the
+planner (`/pnp:plan` Step 3) -> the COO decides the plan's ticket count from the
 roadmap entry's Size and the research, as a decision with one reason, before the planner -> the planner agent writes `<plansDir>/drafts/<ABBR>/` (the index,
 which declares that count, at most that many tickets with their six fields and a Code Map, the gates
 each ticket passes in order) and returns a structured handoff - which decision lands in which
 ticket, the dependencies checked, the risks left, the evidence
-pointers; the COO reads the files and does not write the plan -> the mechanical gate -> every
-decision about what the user sees that carries no operator word put to him (`/pnp:plan` Step 5) ->
+pointers; the COO reads the files and does not write the plan -> the mechanical gate ->
 ONE readiness pass -> the COO's triage -> at most 2 revisions -> the operator's approval -> the
 landing
 (guard (e), `ORCHESTRATOR.md` § Operator-interaction guards).
@@ -89,8 +89,9 @@ it cannot prove the plan is good.
 brief is the `COVERED BY:` line, `Class: plan`, `PLAN: <folder>` and the shipped readiness brief,
 whose `TEST POLICY:` line names the project's test policy to the auditor (`review.md` § The
 project's test policy and the auditor).
-The auditor reads the complete folder against the tree -
-on a delta pass, the scope of the brief's delta form - and returns every material gap at once; the
+The auditor reads the agreed outcome, the ticket cut and the cited project boundaries, checks the
+material risks to stored data, money, access, migration or an existing user workflow, and stops
+after the risk paths it named - on a delta pass, the scope of the brief's delta form; the
 output contract (one findings table, one `BLOCKERS: <n> INFO: <m>` line, what a BLOCKER is, what is
 out of scope) is `review.md` § Plan readiness (before implementation). A readiness
 pass runs only through `/pnp:plan` Step 6, which applies `/pnp:review` Step 3's dispatch mechanics
@@ -128,28 +129,17 @@ brief carries `round-1.md` verbatim (`ticket.md` § Fail aggregation). **Its
 suppression dual:** a BLOCKER that
 reverses a COO decision is a revision, never a second pass. `review.plan.passes` is the
 ceiling (factory 2) and no pass runs beyond it without the operator's explicit word; at `0` the plan
-gets no auditor, which `/pnp:roles` prints as `no auditor`. **A mechanism admitted after a
-new-surface finding restarts the count.** When the operator's answer to an `asked` disposition puts
-the mechanism INTO the plan, the next pass is a pass 1 again - cold, over the whole re-stamped
-folder, the earlier round files carried as history, the ceiling counted from it - because a resumed
-session would be reading a plan that no longer exists; the word that admits the mechanism is the
-word for that pass. **Its suppression dual:** a revision of wording, a command, a pointer or a
-property the plan already has keeps the resumed pass.
+gets no auditor, which `/pnp:roles` prints as `no auditor`.
 
 **The result is reported by kind, never by its total.** After a pass the COO tells the operator,
 in this order: the rows on the structure - `data`, `access`, `migration`, `race` - each in one
-clause; the product questions - the `decision` rows about what the user sees, does or loses -
-which reach him as dialogs; the rows of behaviour and proof - `user`, `proof` - with the
-`decision` rows about how the thing is built, which are the COO's (`ORCHESTRATOR.md` § The
-operator does not arbitrate engineering decisions), as one count, which the planner closes in the
-revision. The total is not a verdict on the plan: a pass at full depth returns another batch on
-every cold read, so the count measures the auditor's depth, not the plan. A further pass is
+clause; the product questions - the `decision` rows - which reach him as dialogs; the rows of
+behaviour and proof - `user`, `proof` - as one count, which the planner closes in the revision. A further pass is
 offered only on the two triggers of **Pass economy**, in one sentence naming the trigger and its
 rows, never on the count; the pass offered is the delta pass - over those rows and what their
 revision touched, on the readiness brief's delta form, resumed where the host resumes a session
 (`/pnp:review` Step 3) - never a second cold read of the whole plan. **Its suppression dual:** a
-pass the operator asks for in his own words runs as he asks - the cost gate is his; a restarted
-count (**Pass economy**) is cold by its own rule.
+pass the operator asks for in his own words runs as he asks - the cost gate is his.
 
 **The session rule.** A readiness cycle starts in a fresh session. The COO session holds the plan
 index, the state and the verdict lines; it reads the approved tickets once and carries no revision
@@ -163,13 +153,14 @@ The readiness review checks only:
 
 1. the plan matches the actual repository state;
 2. scope and out-of-scope boundaries are clear;
-3. no hidden discovery or unresolved architectural decision remains - for every write the plan
-   adds or changes, the lock that holds it and what runs beside it are named (`docs/READINESS_CLASSES.md`
-   class 15: a race left as an accepted residual is an open decision);
+3. no hidden discovery or unresolved architectural decision remains - where a change can leave
+   money, access or stored data materially wrong, the plan names the state that must stay true; an
+   explicit lock only where the database's own guarantees (transaction, unique key, foreign key, an
+   atomic conditional update) do not keep it (`docs/READINESS_CLASSES.md` class 15);
 4. tickets/steps are executable in the correct dependency order;
-5. acceptance criteria are sufficient, and every verification command is literal and can fail -
-   runnable as written, with a named output that would mean "broken" - read only over what the
-   plan itself introduces; the project's cited procedure is not re-audited;
+5. acceptance criteria are sufficient - the outcome each ticket must show; the literal commands,
+   the test matrix and the `file:line` worklist are the Writer's at the ticket, and exact shapes are
+   owed only for a contract two separately shipped parts must agree on;
 6. branch, worktree, and Git prerequisites are valid.
 
 The approved plan is the durable Git authority after the operator approves execution.

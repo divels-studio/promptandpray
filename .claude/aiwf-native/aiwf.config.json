@@ -1,18 +1,18 @@
 {
   "$schema": "D:/pnp-live/schema/aiwf.config.schema.json",
   "_aiwf": {
-    "installedPluginVersion": "0.3.26",
-    "lastMigrationApplied": "0051_audit-kinds",
+    "installedPluginVersion": "0.3.27",
+    "lastMigrationApplied": "0052_cut",
     "managedRegions": {
       ".claude/aiwf-native/roles.json": "0.3.24",
       ".claude/agents/writer.md": "0.3.24",
       "CLAUDE.md#aiwf-core": "0.3.16",
-      ".claude/aiwf-native/ORCHESTRATOR.md": "0.3.26",
+      ".claude/aiwf-native/ORCHESTRATOR.md": "0.3.27",
       "AGENTS.md": "0.3.11",
-      ".claude/aiwf-native/doctrine/work.md": "0.3.22",
-      ".claude/aiwf-native/doctrine/ticket.md": "0.3.26",
-      ".claude/aiwf-native/doctrine/plan.md": "0.3.26",
-      ".claude/aiwf-native/doctrine/review.md": "0.3.26"
+      ".claude/aiwf-native/doctrine/work.md": "0.3.27",
+      ".claude/aiwf-native/doctrine/ticket.md": "0.3.27",
+      ".claude/aiwf-native/doctrine/plan.md": "0.3.27",
+      ".claude/aiwf-native/doctrine/review.md": "0.3.27"
     },
     "ownedAskRules": [
       "Bash(git commit:*)",
