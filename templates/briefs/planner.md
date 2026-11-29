@@ -11,10 +11,6 @@ names, and only where you write a Code Map row or a worklist pointer - never a w
 row needs the file's role, which the research already gives.
 TICKET COUNT: <COO-filled - `<n> - <reason>`, the plan's ticket count the COO decided from the
 roadmap entry's Size and the research; or `default` (= 3)>
-CLOSING GREPS: <COO-filled - the consumer enumeration of every symbol whose definition the plan
-changes - renamed, removed, re-shaped, its meaning changed; a symbol the plan only adds owes none:
-per set, the grep that closes it and its hit count, `file:line` each, so you never ask for it; you
-copy this block verbatim into the index under `## Closing greps`>
 VERIFY COMMANDS: <COO-filled - `verify.commands` and `verify.e2e.runner` quoted VERBATIM from
 `.claude/aiwf-native/aiwf.config.json`, one line each; a ticket's Verify names its rows from this
 list and never rewrites a command in another shell's form; a unit file list the config does not
@@ -44,10 +40,7 @@ THE FOLDER CONTRACT (checked mechanically by `plan-gate.js` - a breach is refuse
   order are declared there at column 0, one line per group, as
   `Side by side: <REF>, <REF>[, <REF> ...]` (two or more refs; no line when the tickets run in
   order) - a malformed line, an unknown or repeated ref, and every path two tickets of one line
-  share in their Code Maps (equal, or a directory containing it) are refused; then
-  `## Closing greps` - the CLOSING GREPS block copied verbatim (per set: the grep, the hit count,
-  the hits), so the enumeration sits in the stamped folder and the auditor verifies it instead of
-  re-deriving it. You write no
+  share in their Code Maps (equal, or a directory containing it) are refused. You write no
   `## Measurements` and no `## Roadmap entry`: the COO writes both into the index on the approval,
   before the landing.
 - `<folder>/tickets/<ABBR>-NNN.md` - at most the declared count (`Tickets:` in the index, copied
@@ -63,17 +56,17 @@ THE FOLDER CONTRACT (checked mechanically by `plan-gate.js` - a breach is refuse
 - Every decision whose `plan:` names `<ABBR>` is cited by at least one ticket or the index; a
   decision of another plan is cited as `<X>/D-NN`.
 - No bare open-item marker anywhere (put the word in a code span if you must mention it).
-- Scope is a worklist: each item names the file and, where the Writer acts or an acceptance check
-  reads, the `file:line`. A ticket names what is its own: its test files and the new cases in
-  them, whether it needs a reset (a database, a fixture, an environment) and why, and the acceptance
-  commands of its own properties, each with the output that would mean "broken". Who runs which
-  check, in what order and against which baseline is the project's test policy: cite it by one line
-  (the TEST POLICY slot), never restate it in a ticket or in the index. A test's red-then-green
-  proof is cited as `review.md` § Test quality and never widened
-  (no red run per test, no per-test log or hash pair, no "every changed test"). Over the caps = split or defer: say so in the handoff, the COO decides. A ticket is
-  trimmed by citing, never by cutting: restated decision text becomes its `D-NN` cite, a procedure
-  becomes the cite of the policy that holds it; a `file:line`, an acceptance command, a "broken
-  when" clause or a constant is never cut.
+- Scope names the outcome each ticket delivers and the files it touches (its Code Map); Acceptance
+  names what the finished ticket must show. A `file:line` worklist, an enumerated test matrix and
+  literal verify commands are not owed by a plan ticket - they are the Writer's at the ticket's
+  dispatch. Exact shapes - a field, a format, an interface - are owed only for a contract two
+  separately shipped parts must agree on. Who runs which check, in what order and against which
+  baseline is the project's test policy: cite it by one line (the TEST POLICY slot), never restate
+  it in a ticket or in the index. A test's red-then-green proof is cited as `review.md` § Test
+  quality and never widened (no red run per test, no per-test log or hash pair, no "every changed
+  test"). Over the caps = split or defer: say so in the handoff, the COO decides. A ticket is
+  trimmed by citing: restated decision text becomes its `D-NN` cite, a procedure becomes the cite of
+  the policy that holds it.
 
 HANDOFF - your whole reply, at most ~30 lines, never the files' text:
 
@@ -83,7 +76,3 @@ HANDOFF - your whole reply, at most ~30 lines, never the files' text:
 3. Risks that remain, each in one line.
 4. Questions for the COO (a decision you could not place, a fact that contradicts the research).
 5. Bytes per ticket file.
-6. What the user sees: every choice in a ticket, and every question of item 4, that changes what
-   the product's user sees, does or loses and that no decision carries in the operator's words -
-   one line each, with the alternative you set aside or the options you see; `none` when there is
-   none.

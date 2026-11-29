@@ -120,11 +120,9 @@ changes it.
 
 `$row.passes` is that class's configured pass CEILING, not a budget the COO may spend on its own:
 pass 1 runs on the ticket's standing word, and EVERY further pass is dispatched only after the
-operator's own explicit word, one word per pass. For `code` and `docs`: `1` = one Reviewer pass
-(the factory value); `2` = a second full pass available after the first returns `pass`, dispatched
-only once the operator says so; `0` = **no auditor** - the COO
-reviews first-hand and the fact-check gate still runs. `/pnp:roles --show` prints a zero row as
-`no auditor`, so it can never be a silent omission. For `plan`, see "Plan-readiness mode".
+operator's own explicit word, one word per pass. What each value means for `code` and `docs` is
+`/pnp:roles` (the owner of the table); at `0` the COO reviews first-hand and the fact-check gate
+still runs. For `plan`, see "Plan-readiness mode".
 
 Say in one line which row you took and where it came from (`class=docs -> review.docs: codex
 gpt-5.6-sol/high, 1 pass`), so the COO's record shows the host was resolved, not defaulted. A
@@ -138,9 +136,10 @@ docs-class ticket that gained an executable artifact is code class - the same ru
 - Capture the diff (working diff by default; a named base/paths if the scope hint says so), e.g.
   `git diff` (+ `--cached`) or `git diff <base>...HEAD`.
 - **Plan-readiness variant:** for a plan-readiness check (a durable R2/R3 **plan** before
-  implementation - see "Plan-readiness mode"), the scope is the **whole plan folder + the repo
-  prerequisites it claims**, not a diff; on a delta pass it is the brief's delta form -
-  the carried rows, the revised text it lists and their consumers - not the whole folder.
+  implementation - see "Plan-readiness mode"), the scope is the readiness brief's assignment - the
+  agreed outcome, the ticket cut, the cited boundaries and the material risk paths - not a diff; on
+  a delta pass it is the brief's delta form - the carried rows, the revised text it lists and their
+  consumers.
 - Do **not** modify anything; this is a read/review step.
 
 ## Step 2 - Build the brief
@@ -178,8 +177,8 @@ declares why the previous pass could not see it (`ticket.md` § Fail aggregation
 
 EVIDENCE PACK (a first `code`-class pass carries one; see below for what it is and is not):
 <the file:line evidence the COO already holds - the worklist pointers and the anchors the ticket
-was authored against. The pack is a selection made by the audited side: read the tree past it, run
-your own probes, and report an incomplete pack as a finding. For a ticket whose brief says
+was authored against. The pack is a selection made by the audited side: read the tree past it
+where a concern needs it. For a ticket whose brief says
 `E2E: yes`, the pack names the log path of the green E2E run made at the handoff and, beside it,
 the copy of its JSON report, `<scratchDir>/<REF>-e2e-report-<N>.json` (`/pnp:qa` Step 2).>
 
@@ -236,9 +235,8 @@ pointers, the anchors, the surfaces it read first-hand - handed over so the pass
 JUDGMENT instead of on rediscovering where the change lives. That claim is qualitative and it stops
 there: the pack is not a cost promise, and nothing here says a pass that carries one is cheaper or
 shorter than a pass that does not. In the same breath, the pack is a SELECTION MADE BY THE AUDITED
-SIDE, so the Reviewer keeps the right and the duty to read the tree beyond it, to run its own
-probes, and to raise what the pack does not mention - a pack that turns out to be incomplete is
-itself a finding.
+SIDE, so the Reviewer keeps the right to read the tree beyond it and to raise what the pack does
+not mention.
 
 ## Step 2b - Fact-check gate before every diff pass above the scan tier
 
@@ -253,8 +251,8 @@ anything that can read the tree, and finding them at review price is the most ex
 them (`ticket.md` § The COO write boundary runs along artifact class, not size - "COO-authored text
 is reviewed like the Writer's").
 
-**What the gate checks, by class.** On `Class: docs` every factual claim of the prose. On `Class:
-code` only the CROSS-REFERENCE claims: a pointer into another file (a `file:line`, a symbol, a
+**What the gate checks, by class.** On `Class: docs` the factual claims the diff relies on. On
+`Class: code` only the CROSS-REFERENCE claims: a pointer into another file (a `file:line`, a symbol, a
 decision id), a fixture fact a test asserts, a count, a command, a claim about how an engine, a hook
 or a library behaves - a comment that only describes the line under it is the auditor's to read, not
 the gate's. **Its suppression dual:** a prose delta of a few lines carrying no pointer - a reworded
@@ -271,18 +269,16 @@ whichever read-only scan agent this harness ships), `model: sonnet`, and exactly
 here so it is reusable verbatim:
 
 ```
-Verify EVERY factual claim in the prose of this document - path, line number, count, command,
-identifier, engine/hook behavior, library behavior - against the tree as it is now. A claim about
-a hook or an engine is verified in the code that implements it (scripts/, hooks/),
+Verify the factual claims the prose of this document relies on - path, line number, count,
+command, identifier, engine/hook behavior, library behavior - against the tree as it is now. A claim
+about a hook or an engine is verified in the code that implements it (scripts/, hooks/),
 never in a document that describes it; a claim about a library is verified in node_modules (or the
-installed package), never from memory. Return a LEDGER with one row per claim, in document order:
-<doc line> | <claim, shortened> | VERIFIED <file:line> | FALSE <correct value> | UNVERIFIABLE <why>
-Compress the reply, not the work: every FALSE and UNVERIFIABLE row in full, in document order;
-the VERIFIED rows folded per target file into one line each,
-VERIFIED <file>: <n> claims (doc lines <a>, <b>, ...) - every claim is still opened.
+installed package), never from memory. Return only the claims that are wrong or cannot be settled,
+one row each, in document order:
+<doc line> | <claim, shortened> | FALSE <correct value> | UNVERIFIABLE <why>
 No sampling, no spot-checking, no "everything else resolved": a claim you did not open is
 UNVERIFIABLE with the reason "not opened". End with
-CLAIMS: total=<n> verified=<n> false=<n> unverifiable=<n>. No verdict, no review, no suggestions.
+CLAIMS: checked=<n> false=<n> unverifiable=<n>. No verdict, no review, no suggestions.
 
 DOCUMENT:
 <the diff the review brief carries>

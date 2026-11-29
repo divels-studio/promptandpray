@@ -4,6 +4,78 @@ All notable changes to PromptAndPray (`pnp`) are recorded here. The format follo
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow strict
 `MAJOR.MINOR.PATCH` as enforced by `scripts/update/validate-payload.mjs`.
 
+## [0.3.27] - 2026-11-29
+
+A release that removes and narrows: it adds no obligation, gate, check, agent, dialog or
+measurement. The readiness audit stops reviewing code before there is code, and the plan stops
+carrying the implementation's detail. Migration `0052_cut` re-renders the core `ORCHESTRATOR.md`,
+four stage files and, where it is recorded, the Reviewer agent, and carries one `note`. Where a cut
+leaves a hole, the hole is named below under `### Removed` and left open. A local rule of your own
+that restores a removed duty stays yours: review it against this block on your operator's word.
+
+### Changed
+
+- **The readiness auditor's assignment** - `templates/briefs/readiness-codex.md`: read the agreed
+  outcome, the ticket cut and the cited project boundaries; check the material risks to stored data,
+  money, access, migration or an existing user workflow; open the source for each concern; state the
+  input, the consequence and the smallest decision needed; leave implementation and test mechanics to
+  the Writer and the code review; stop after the named risk paths. The test-policy and product-stage
+  slots, "a blocker names a loss", the two notes of 0.3.26, the loss word and the delta form stay.
+  - `review.md` § Plan readiness, `plan.md` § Plan readiness review, the Reviewer agent and
+    `/pnp:review` follow it; the brief's scope is the authority on both hosts.
+- **A decision left to the Writer is one that changes what is saved, billed, disclosed, refused or
+  available to the user** - a label, a column's place or the reuse of an existing component is the
+  Writer's (the readiness brief, `review.md`, readiness class 12). `/pnp:plan` Step 3 is one
+  conversation about those choices, over the current screen or a concrete example.
+- **State that must stay true, not a lock for every write** - readiness class 15 and `plan.md` check
+  3: where a change can leave money, access or stored data materially wrong, the plan names the state
+  that must stay true; an explicit lock only where the database's own guarantees (transaction, unique
+  key, foreign key, an atomic conditional update) do not keep it.
+- **The brief carries the decisions, not the implementation** - `ticket.md`, `plan.md` check 5, the
+  planner brief: a plan ticket owes no `file:line` worklist, enumerated test matrix or literal verify
+  command; exact shapes only for a contract two separately shipped parts must agree on. The Writer
+  brief: a file outside the Code Map is touched only where the outcome needs it, and named in the
+  hand-back.
+- **The fact-check gate is proportional** - `/pnp:review` Step 2b and `ticket.md`: it checks the
+  claims a diff relies on and returns only the false and unverifiable ones, with a count line.
+- **The session brief is a pointer** - `docs/SESSION_BRIEF_RECIPE.md`, `/pnp:brief`: the plan and the
+  ticket, branch, HEAD and tree state, what is in flight, the open risk, the machine-local facts that
+  cost a pass; approved semantics not "improved", what must not be touched or run, and every deviation
+  flagged stay in the Writer brief.
+
+### Removed
+
+- **The code review before there is code** - the readiness brief's "every material gap at once", the
+  search of every changed surface's consumers and the count comparison, "can every acceptance command
+  run", the read / lock / write rows (also from the research brief) and the stop condition that
+  required those searches. Hole: a production reader the plan misses is caught at the ticket's
+  discovery scan or by the code audit; a command that cannot run, when the ticket runs.
+- **The closing greps in the plan** - the planner brief's CLOSING GREPS slot and `## Closing greps`,
+  and the fill of `/pnp:plan` Step 4. The consumer search stays at the ticket's dispatch
+  (`ORCHESTRATOR.md` § COO owns broad scans). A landed plan keeps its section; nothing reads it.
+- **The runnability pre-pass and the dialog before the paid pass** - `/pnp:plan` Step 5 (0.3.3,
+  0.3.26) and the planner's handoff item 6. Hole: a choice the narrowed Step 3 does not cover - a
+  label, a layout - reaches the operator only when the product is run.
+- **"A race left as an accepted residual is an open decision"** - readiness class 15. Hole: a race on
+  a write that cannot leave money, access or stored data materially wrong is not audited at readiness.
+- **An alternative beside every shape of what the user sees** - `ORCHESTRATOR.md` § The operator does
+  not arbitrate engineering decisions. The product dialog that names what the user loses, and "the
+  user sees less than before stops the ticket", stay.
+- **The cold restart of the pass count, and "the count measures the auditor's depth"** - `plan.md`
+  § Pass economy, `/pnp:plan`. A second pass stays on the operator's word, in the delta form.
+- **The audit-pass question for a ticket born mid-work** - guard (b), `/pnp:work`, `/pnp:mission`: the
+  audit table decides.
+- **"An incomplete evidence pack is itself a finding"** and the fact-check gate's per-claim ledger of
+  verified rows - `/pnp:review`.
+- **COO routing check 2's "a worklist item without a `file:line` anchor"** - `work.md`: with the
+  worklist no longer owed by the plan, it would send every ticket to the top tier.
+- **Duplicates** - the model-policy line of the `/pnp:work` and `/pnp:mission` summaries (it read
+  "always" beside the Writer's "never"); the `passes` values in `/pnp:review`, now a pointer to
+  `/pnp:roles`; the nine mandatory sections of the session brief and its verbatim subagent clause;
+  the seed `subagent-delegation-belt-and-braces` no longer asks for that clause in every handover.
+
+Retires local rules: none
+
 ## [0.3.26] - 2026-11-29
 
 The product decisions reach the operator before a plan is audited, the readiness result is reported

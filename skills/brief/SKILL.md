@@ -8,8 +8,7 @@ allowed-tools: Read, Grep, Glob, Bash
 
 Compose the **session brief** the operator will use to open the next fresh session.
 The authority for the recipe is the plugin's **`docs/SESSION_BRIEF_RECIPE.md`** - read it and follow
-its structure exactly (the nine mandatory sections, the Writer brief as a ticket pointer, the
-anti-patterns).
+it (what the brief carries, the Writer brief as a ticket pointer, the anti-patterns).
 The principle: *maximum quality at minimum cost / context / tokens.*
 
 Argument: the next ticket or focus; empty = the next open ticket in the active plan.
@@ -52,10 +51,9 @@ Write nothing and commit nothing in this skill - the output is text for the oper
 ## Step 2 - Compose the brief
 
 - Language: `{{config.operator.language}}` (the operator channel), technical terms in English.
-  Dense; about a screen and a half is the target.
-- All nine sections from the recipe, in order. Section 7 (Loop + the Writer brief as a pointer to the ticket) and
-  section 8 (the verbatim subagent-model clause) are MANDATORY - they never drop out; they are what
-  removes correction rounds and wasted passes in advance.
+  Short: a pointer, not a retelling.
+- What the recipe lists: the pointer to the plan and the ticket, branch + HEAD + tree state, what is
+  in flight, the open risk, the machine-local facts that cost a pass.
 - Facts and pointers, not file contents; commands copy-paste ready, marked where they are the
   operator's to run.
 

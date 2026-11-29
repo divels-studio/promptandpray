@@ -65,9 +65,7 @@ Notation: `{{config.some.key}}` in this document means *substitute the value you
    **A NEWLY BORN ticket - one that is not in the PLAN's recorded execution order - is written into
    the PLAN, announced in ONE sentence, and STOPS the same way.** No dispatch, no route state, no
    mutation on it until the operator's own word for THAT ticket: a standing word covers the work it
-   was given for, never a ticket born after it. The stop is not the whole of it: the announcement
-   carries ONE question - does this ticket get an audit pass - and the answer lands in the ticket's
-   PLAN entry; a question, never an automatic pass.
+   was given for, never a ticket born after it. Its passes are the audit table's (`/pnp:roles`).
 
 ## Rules in force (summary - the doctrine text is authoritative)
 
@@ -85,8 +83,6 @@ Notation: `{{config.some.key}}` in this document means *substitute the value you
 - For `E2E: yes` the COO's E2E run first; Reviewer (`/pnp:review`) after the diff; QA (`/pnp:qa`) only for observable runtime/UI behavior;
   both engine-neutral per `roles.json`. The review brief carries `Class: plan | code | docs`, and
   that row of the audit table - not a rule in a document - decides the host and the pass count.
-- Subagent model policy: an explicit `model` always; `haiku` for mechanical scans, `sonnet` for
-  evidence-with-judgment (the default scan tier); the top tier is never delegated for scans.
 - While an R2/R3 ticket is open the main session writes only `docs/**`, `.aiwf/**` and root-level
   `*.md`, plus the transfer surface, the roadmap `<plansDir>/ROADMAP.md` and the planning folders
   `<plansDir>/drafts/**` and `<plansDir>/readiness/**` (Gate 3, armed by writing `.aiwf/route-state.json` at dispatch

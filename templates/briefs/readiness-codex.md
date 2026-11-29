@@ -1,31 +1,20 @@
-Plan-readiness review, pass <N>, of plan <ABBR> - <goal> - on branch <branch> (HEAD <hash>). Read
-every file of the folder <folder> from disk: the index PLAN_<ABBR>.md, DECISIONS.md, RESEARCH.md and
-every tickets/<ABBR>-NNN.md. The stamp <plansDir>/readiness/<ABBR>/stamp.json is current and the
-mechanical gate passes; do not re-check what it checks (caps, headings, citations, Code Map paths).
+Plan-readiness review, pass <N>, of plan <ABBR> - <goal> - on branch <branch> (HEAD <hash>). The
+folder is <folder>: the index PLAN_<ABBR>.md, DECISIONS.md, RESEARCH.md and tickets/<ABBR>-NNN.md.
+The stamp <plansDir>/readiness/<ABBR>/stamp.json is current and the mechanical gate passes; do not
+re-check what it checks (caps, headings, citations, Code Map paths).
 
-YOUR TASK. Read the complete plan against the repository and return every material gap at once, in
-one pass. A readiness gap is one of the classes of docs/READINESS_CLASSES.md: name the class in each
-finding. The questions behind them: does the plan match the tree; are scope and out-of-scope clear;
-is any discovery or architecture decision left open (for every write, the lock and what runs beside
-it); are the tickets executable in their order; is every ticket one shippable piece with one code
-commit - two tickets that are really one, or a plan that is really two missions, is a BLOCKER when
-one of them cannot ship alone without a loss, otherwise INFO; can every acceptance command run as
-written and fail; are the branch and Git prerequisites valid; does
-every consumer of a changed surface move with it - the auditor runs the index's grep and compares
-the count; a set missing or a count off is INFO unless a production reader the change breaks is
-missed - then a BLOCKER of class 1, named by its loss, unless the project's compile or type-check
-step reports the break - then INFO; does RESEARCH.md carry read / lock / write
-rows for every function whose write order, lock or statement set the plan changes, and one sentence
-naming the statements for a write that only carries one more column or value through existing
-statements (a later write in the same transaction that nobody opened is a finding). Classes 8 and
-11 and check 5 read only what the plan itself introduces; the project's cited procedure is not
-re-audited.
+YOUR TASK.
+Read the agreed outcome, ticket cut and cited project boundaries.
+Check material risks to stored data, money, access, migration or an existing user workflow.
+Open the relevant source for each concern. State the concrete input, consequence and smallest decision needed.
+Respect recorded product choices. Leave implementation and test mechanics to the Writer and code review.
+Where a class of docs/READINESS_CLASSES.md fits a finding, name it.
 
 <pass 2 only - delete on pass 1:
 <delta pass only - delete on pass 1 and on a cold later pass:
-THIS IS A DELTA PASS. The first paragraph's "every file of the folder",
-YOUR TASK's "the complete plan" and the stop condition below do not apply. Read from disk only the carried rows below, the text their revision changed and the
-consumers of what that text changes; stop when those are read.
+THIS IS A DELTA PASS. YOUR TASK and the stop condition below do not apply. Read from disk only the
+carried rows below, the text their revision changed and the consumers of what that text changes;
+stop when those are read.
 REVISED: <COO-filled - the files and sections the revision changed>. A finding outside that scope
 is no row: name it in one line under the table, after "outside the delta:", uncounted.>
 YOUR PASS-1 FINDINGS, carried verbatim with the COO's disposition (also the file
@@ -93,10 +82,11 @@ blockers; a missing red run is not one (§ Test quality), whatever the ticket or
 INFO never causes a revision. Out of scope: wording, formatting, `file:line` precision in explaining
 context, the size of the prose, and the design choices the decisions record as the operator's. The
 hint column is a hint; the finding is the property.
-At readiness "a decision left to the Writer" includes a decision about what the user sees, does or
-loses that the decisions do not record as the operator's - his words or a dialog answer: a
-`decision` row, which the COO disposes `asked`. A design choice the decisions do record as the
-operator's stays out of scope.
+At readiness "a decision left to the Writer" is a loss only where the choice changes what is saved,
+billed, disclosed, refused or available to the user; a label, a column's place or the reuse of an
+existing component is the Writer's, never a row. Such a choice that the decisions do not record as
+the operator's - his words or a dialog answer - is a `decision` row, which the COO disposes `asked`.
+A design choice the decisions do record as the operator's stays out of scope.
 
 Wording, formatting and `file:line` precision are INFO, never BLOCKER. The test for a row: executed
 exactly as written, what does the product, its data or its user lose - or what must the Writer
@@ -110,8 +100,6 @@ whatever their count:
 - an improvement the plan does not need in order to be executable;
 - a procedure restated or missing in the plan;
 - an acceptance command that cannot run as written;
-- a closing-grep set missing where no consumer is missed;
-- read / lock / write rows missing for a write whose order, lock and statements do not change;
 - the form of a table, a row or a record;
 - the described assertion of a test the ticket has yet to write, which could stay green;
 - a break the project's compile or type-check step reports.
@@ -133,14 +121,14 @@ ONE loss word from this list and no other: `data` (stored data or money wrong), 
 tenancy or permission hole), `migration`, `race` (a race or a lock order that loses, duplicates or
 deadlocks a write), `user` (something the user sees wrong or cannot do), `decision` (a decision left
 to the Writer, or one about what the user sees that the decisions do not record as the operator's),
-`proof`. A row that fits none of them names no loss: it is INFO. A row that
+`proof`. A `decision` row is only a choice that changes what is saved, billed, disclosed, refused or
+available to the user. A row that fits none of them names no loss: it is INFO. A row that
 names more than one loss carries the first that applies in this order - `data`, `access`,
 `migration`, `race`, `decision`, `user`, `proof` - so a loss on the structure is never filed under
 behaviour.
 
-STOP CONDITION. Stop when every file of the folder has been read from disk, every ticket has been
-read against the tree it names, and the consumers of every surface the plan changes have been
-searched.
+STOP CONDITION. Stop after the named risk paths. Report remaining material concerns and unresolved
+product choices.
 
 RISK THRESHOLD. A BLOCKER (or, on pass 2 and every later pass, an OPEN row) blocks the landing;
 INFO does not.

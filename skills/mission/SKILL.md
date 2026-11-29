@@ -73,9 +73,7 @@ Notation: `{{config.some.key}}` in this document means *substitute the value you
    **A NEWLY BORN ticket - one that is not in the PLAN's recorded execution order - is written into
    the PLAN, announced in ONE sentence, and STOPS the same way.** No dispatch, no route state, no
    mutation on it until the operator's own word for THAT ticket: a standing word covers the work it
-   was given for, never a ticket born after it. The stop is not the whole of it: the announcement
-   carries ONE question - does this ticket get an audit pass - and the answer lands in the ticket's
-   PLAN entry; a question, never an automatic pass.
+   was given for, never a ticket born after it. Its passes are the audit table's (`/pnp:roles`).
 
 ## Hard rules carried by this skill
 
@@ -85,8 +83,7 @@ Notation: `{{config.some.key}}` in this document means *substitute the value you
   lets an on-plan ref through silently and raises the dialog for anything it cannot find in an
   active PLAN (`"off-plan"`). The `Ticket:` line is written either way - it is what the second mode
   reads, and what the ledger is kept by.
-- Subagent model policy: an explicit `model` always; `haiku` for mechanical scans, `sonnet` for
-  evidence-with-judgment; the loop roles are never run inline in the main session.
+- The loop roles are never run inline in the main session.
 - With an open R2/R3 ticket the main session writes only `docs/**`, `.aiwf/**` and root-level
   `*.md`, plus the transfer surface, the roadmap `<plansDir>/ROADMAP.md` and the planning folders
   `<plansDir>/drafts/**` and `<plansDir>/readiness/**`; code goes through the

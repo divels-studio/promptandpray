@@ -82,9 +82,9 @@ Four checks, yes/no, read off the ticket before it starts:
 
 1. the ticket writes a schema or data migration of the product's persistent store, or
    access-policy / grants / auth / permission-model code;
-2. the contract leaves an architecture or a concurrency decision open - countable form: any worklist
-   item without a `file:line` anchor, or any unresolved decision marker in the plan section (or, for
-   a non-durable R2 that has no plan section, in the brief);
+2. the contract leaves an architecture or a concurrency decision open - countable form: any
+   unresolved decision marker in the plan section (or, for a non-durable R2 that has no plan
+   section, in the brief);
 3. the diff surface greppably matches one of the escalation trigger classes (`ORCHESTRATOR.md`
    § Escalation and the arbiter);
 4. a canon conflict or an open incident stands on the ticket's path.
@@ -102,8 +102,7 @@ Writer or a cheaper auditor.
 
 **The dynamic clause.** A trigger that surfaces MID-ticket suspends the ticket exactly as a canon
 conflict does - escalation, not continuation; the four checks are read again against what is now
-true. The four checks are read after the discovery scan, over the anchored worklist: a scan that
-anchors every item answers check 2 with "no", and the cheap COO suffices for that check.
+true.
 
 The saving of a cheap COO is real downstream of an expensive readiness cycle; work routed cheap
 without one keeps the same routing and pays later, in correction rounds. **The dual:** routing

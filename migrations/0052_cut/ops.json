@@ -1,0 +1,18 @@
+{
+  "migration": "0052_cut",
+  "targetPluginVersion": "0.3.27",
+  "operations": [
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/ORCHESTRATOR.md", "region": null, "template": "templates/ORCHESTRATOR.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/work.md", "region": null, "template": "templates/doctrine/work.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/review.md", "region": null, "template": "templates/doctrine/review.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/plan.md", "region": null, "template": "templates/doctrine/plan.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/ticket.md", "region": null, "template": "templates/doctrine/ticket.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/agents/reviewer.md", "region": null, "template": "templates/agents/reviewer.md.tmpl", "ifRecorded": true },
+    {
+      "op": "note",
+      "id": "cut-0-3-27",
+      "text": "0.3.27 removes and narrows; it adds no obligation, gate, check, agent, dialog or measurement. The readiness auditor no longer reviews code before there is code: its assignment is the agreed outcome, the ticket cut and the cited boundaries, the material risks to stored data, money, access, migration or an existing user workflow, and it stops after the risk paths it named - no every-consumer search, no count comparison, no runnable-command audit, no read / lock / write rows. A decision left to the Writer is a loss only where the choice changes what is saved, billed, disclosed, refused or available to the user. Readiness class 15 asks for the state that must stay true where money, access or stored data could go materially wrong, and an explicit lock only where the database's own guarantees do not keep it. The plan no longer carries closing greps, the runnability pre-pass, the dialog before the paid pass or the planner's item 6, and a plan ticket owes no file:line worklist, test matrix or literal verify commands; exact shapes only for a contract two separately shipped parts must agree on. The cold restart of the pass count is gone. The core no longer requires an alternative beside every shape of what the user sees, and a ticket born mid-work is no longer asked whether it gets an audit pass - the audit table decides. The fact-check gate checks the claims a diff relies on and returns only the false and unverifiable ones; an incomplete evidence pack is no longer a finding by itself; the Reviewer agent reads what its brief's scope names. COO routing check 2 no longer counts a worklist item without a file:line anchor. The session brief is a pointer: the plan and the ticket, branch, HEAD and tree state, what is in flight, the open risk, the machine-local facts. This update re-renders ORCHESTRATOR.md and the stage files work.md, review.md, plan.md and ticket.md, each additions block carried, and the Reviewer agent where one was rendered. A local rule of your project's own that restores any removed duty stays your own; review it against this list on your operator's word.",
+      "docRefs": ["CHANGELOG.md", "skills/plan/SKILL.md", "skills/review/SKILL.md", "skills/brief/SKILL.md", "templates/briefs/readiness-codex.md", "templates/briefs/planner.md", "templates/briefs/research.md", "templates/briefs/writer-dispatch.md", "docs/READINESS_CLASSES.md", "docs/SESSION_BRIEF_RECIPE.md"]
+    }
+  ]
+}

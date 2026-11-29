@@ -96,12 +96,12 @@ The previous ticket's blockers that still stand enter the next ticket's brief. A
 dialogs: a dialog stands only at a gate - the commit, push/merge/rebase, a destructive or
 system-changing operation, the word for a paid pass - and every Writer brief carries this line.
 
-**The brief carries its full precision in the first draft.** A review VERIFIES decisions the COO
-has already made; it is never the mechanism that extracts them. Every looseness the COO can see is
-resolved before the first pass: a CLI surface names its modes and exit codes; a record names its
-exact field shape (discriminated where it varies); a "reuse where it fits" names the files and
-functions; a test is an enumerated matrix, not a category; a verify command is literal and can fail
-with a named output.
+**The brief carries the decisions, not the implementation.** A review VERIFIES decisions the COO
+has already made; it is never the mechanism that extracts them, so what the COO decided stands in
+the brief before the first pass. A plan ticket owes no enumerated test matrix, no literal verify
+command and no `file:line` worklist: the Writer works them out at the ticket and the code review
+judges the result. Exact shapes - a CLI's modes and exit codes, a record's field shape - are owed
+only for a contract two separately shipped parts must agree on.
 
 Briefs, micro-rounds, and verdict contracts between the COO and the subagents are written in
 **plain engineering English**; `operator.language` applies only to the COO <-> operator
@@ -131,8 +131,7 @@ a note there, caught when the ticket runs:
 - Proof requiring DB access, response metadata, or runtime state needs the access path stated
   explicitly in scope.
 - **A verify command must be able to fail.** If you cannot name the output that would mean
-  "broken", it is not a check; byte-level facts are counted at byte level. This holds for the PLAN
-  document too: a proof without a writable command is a discovery row, not acceptance.
+  "broken", it is not a check; byte-level facts are counted at byte level.
 
 ## The COO write boundary runs along artifact class, not size
 
@@ -153,11 +152,10 @@ text must already be in the tree when the pass is dispatched - the review covers
 **The Reviewer verifies DECISIONS; it is not the mechanism that discovers factual errors.** A wrong
 path, line number, count, a command that does not exist, a claim about how an engine or a hook
 behaves are caught by the **fact-check gate** (`/pnp:review` Step 2b): a cheap read-only scan over
-the prose of a diff - one `sonnet` agent, or a `haiku` extraction of the claim list and a `sonnet`
-verification of it when the prose is long; on `Class: code` the cross-reference claims only - run
-BEFORE every diff pass above the scan tier, returning a per-claim ledger - every claim verified,
-false or unverifiable, with `file:line` and a count line; the false and unverifiable rows in full,
-the verified ones folded per file.
+the claims a diff relies on - one `sonnet` agent, or a `haiku` extraction of the claim list and a
+`sonnet` verification of it when the prose is long; on `Class: code` the cross-reference claims
+only - run BEFORE every diff pass above the scan tier, returning the false and unverifiable claims
+with `file:line` and a count line.
 The COO fixes those, and only then dispatches the review. A plan gets no fact-check agent: its pass
 is guarded by the mechanical gate (`plan.md` § Plan readiness review). The gate guards the EXPENSIVE
 pass, whichever engine hosts it: only a reviewer on a scan-tier alias (`haiku`/`sonnet`) skips it.

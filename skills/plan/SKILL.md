@@ -137,13 +137,13 @@ Write `<plansDir>/drafts/<ABBR>/DECISIONS.md` with the operator:
   assumption. Engineering choices are the COO's: they are decisions with a one-line why, never
   questions.
 
-**What the user sees - before the planner.** When the plan changes what the product's user sees
-or does, the COO shows the operator its shape before the planner is dispatched, in a dialog
-(rule 9) that carries at least one real alternative and what each costs - what the user does
-differently, how many tickets (`ORCHESTRATOR.md` § The operator does not arbitrate engineering
-decisions). His answer is a decision carrying his words. **Its suppression dual:** a plan that
-changes nothing the user sees asks nothing;
-a shape the operator already set in his own words for this plan is cited, not asked again.
+**What the user sees - before the planner.** When the plan makes a choice that changes what is
+saved, billed, disclosed, refused or available to the user, the COO holds ONE conversation with the
+operator about those choices before the planner is dispatched, over the current screen or a
+concrete example. His answers are decisions carrying his words. A label, a column's place or the
+reuse of an existing component is the Writer's and is not asked. **Its suppression dual:** a plan
+that makes no such choice asks nothing; a choice the operator already made in his own words for
+this plan is cited, not asked again.
 
 When the section reads `None.`, go on.
 
@@ -160,9 +160,6 @@ the roadmap entry's Size and the research - a decision with one reason, `<n> - <
 1-99), or `default`. The planner copies it verbatim into the index as the line
 `Tickets: <n> - <reason>`, which the gate of Step 5 enforces; on `default` the index carries no
 such line and the cap is 3.
-
-Fill the brief's `CLOSING GREPS`: every symbol whose definition the plan changes - renamed,
-removed, re-shaped, its meaning changed; a symbol the plan only adds owes none.
 
 The planner writes ONLY under `<plansDir>/drafts/<ABBR>/` - the index `PLAN_<ABBR>.md` and
 `tickets/<ABBR>-NNN.md` - and returns the structured handoff the brief defines, never the files'
@@ -194,29 +191,6 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/engine/plan-gate.js" --check <plansDir>/draf
 
 Exit 0 is the only way into Step 6. After EVERY revision, stamp the folder again before the next
 dispatch; a stale stamp makes the wrapper refuse the pass.
-
-**Runnability pre-pass.** Between the stamp and the paid pass, dispatch one scan-tier agent (Agent
-tool, `model: "sonnet"`, read-only) over every `## Acceptance` command of the tickets and every
-procedure of the index: it runs each read-only command as written (a mutating one is checked for
-existence only) and replies with the ones that cannot run and why. A command that carries a test
-filter (`-t`, `-k`, `-g`, `--grep`, a spec path) is also checked to select at least one test: a filter that
-selects no test is reported as "cannot fail" (class 8, `docs/READINESS_CLASSES.md`) and is treated
-like a command that cannot run. The check runs over the tree as it stands at the stamp; a filter
-that names a test the ticket itself creates is exempt here - the ticket's worklist names that test
-as new, and the Writer's own first run of the tests it adds, seen failing, is its proof (`work.md`
-§ Tests). A command that cannot run goes back to the live planner and the folder is stamped again;
-the auditor never pays for it.
-
-**What the plan decided for the operator - before the paid pass.** Every decision about what the
-user sees, does or loses that carries neither the operator's words nor a dialog answer - the COO's
-in `DECISIONS.md`, the planner's in a ticket or
-among its questions (its handoff, items 4 and 6) - is put to him before the readiness pass, in
-dialogs (rule 9), the choice made first and its alternative beside it. His answer is written into
-the decision - a new one where the question had none - an answer that changes or adds a behaviour
-goes to the live planner, and the folder is stamped again. How
-the agreed thing is built is never on the list. **Its suppression dual:** when there is none, the
-plan's `readiness/<ABBR>/ledger.md`
-says so in one line and nothing is asked.
 
 ## Step 6 - One readiness pass, triage, approval, landing
 
@@ -282,18 +256,13 @@ separately, never counted as carried.
 
 **The result is reported by kind, never by its total.** After a pass the COO tells the operator,
 in this order: the rows on the structure - `data`, `access`, `migration`, `race` - each in one
-clause; the product questions - the `decision` rows about what the user sees, does or loses -
-which reach him as dialogs; the rows of behaviour and proof - `user`, `proof` - with the
-`decision` rows about how the thing is built, which are the COO's (`ORCHESTRATOR.md` § The
-operator does not arbitrate engineering decisions), as one count, which the planner closes in the
-revision. The total is not a verdict on the plan: a pass at full depth returns another batch on
-every cold read, so the count measures the auditor's depth, not the plan. A further pass is
+clause; the product questions - the `decision` rows - which reach him as dialogs; the rows of
+behaviour and proof - `user`, `proof` - as one count, which the planner closes in the revision. A further pass is
 offered only on the two triggers of **Pass economy**, in one sentence naming the trigger and its
 rows, never on the count; the pass offered is the delta pass - over those rows and what their
 revision touched, on the readiness brief's delta form, resumed where the host resumes a session
 (`/pnp:review` Step 3) - never a second cold read of the whole plan. **Its suppression dual:** a
-pass the operator asks for in his own words runs as he asks - the cost gate is his; a restarted
-count (**Pass economy**) is cold by its own rule.
+pass the operator asks for in his own words runs as he asks - the cost gate is his.
 
 **Pass 2 - only on the operator's own word, and only when** pass 1 returned a BLOCKER that
 reverses a decision the operator made (a `D-NN` carrying the operator's words or a dialog answer;
@@ -303,7 +272,7 @@ revision, and `$row.passes` is at least 2. Ask for it in one sentence naming the
 carries `round-1.md` verbatim - findings and dispositions - and requires every NEW finding to declare
 why pass 1 could not see it (`ticket.md` § Fail aggregation). A resumed pass 2 needs that word
 too and its compensations (`/pnp:review` Step 3). A pass the COO offers uses the brief's delta form;
-a pass the operator asks for cold, and a restarted count, use the whole-plan form.
+a pass the operator asks for cold uses the whole-plan form.
 A pass beyond the second, on the operator's own word, fills the same block from the preceding round
 file - it carries every row still open -
 and the REVISED slot from the current revision.
