@@ -1,0 +1,14 @@
+{
+  "plan": "AUDK",
+  "contract": "b302ad4c694ff28eebddf163efbfadfc3464b36dcfae1b890b6a3ffb5942916c",
+  "files": {
+    "DECISIONS.md": "44a6abb31992569826b25e4adc1c7dddbd9f701cf20afa356d99a606016d05d4",
+    "PLAN_AUDK.md": "dfe39a925cdf3654ff0e1db25adb7a8ecc944995bf72559ab9f668c45a17b60d",
+    "tickets/AUDK-001.md": "e71930bcf0d88b5493827b3f05a2676ee3c452bfdf3b7378cd89c9016f3b3dde"
+  },
+  "xrefs": {
+    "AUDR/D-01": "2c82f254f801ff4d1b760ed8719bbd772e69a86fa2507a8ef3af499a8c572dcb",
+    "AUDR/D-03": "7bead61132e7cdc86fab1c0cbaf74b9cbd32e8bbca4b6711c69f867cc8696158"
+  },
+  "stampedAt": "2026-11-29T14:10:15.959Z"
+}

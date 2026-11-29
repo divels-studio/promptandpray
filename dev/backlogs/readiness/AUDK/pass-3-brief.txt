@@ -1,0 +1,132 @@
+COVERED BY: operator word "Одобрявам + трети топъл одит", 2026-11-29
+Class: plan
+PLAN: dev/backlogs/drafts/AUDK
+
+Plan-readiness review, pass 3 (beyond the ceiling of two, on the operator's own word above), of plan AUDK - one PromptAndPray release, 0.3.26, of three parts: the product decisions reach the operator before the plan is audited; the plan-readiness result is reported by kind, never by its total, with a further pass offered only on the existing triggers, as a delta pass; two readiness findings become notes (a proof the ticket has yet to write, a break the project's compile or type-check step reports); plus one pointer fix, migration 0051_audit-kinds, its manifest entry and the version bump - on branch main (HEAD c722112c4a8c06c6f5d0cf7221508a72352283b3). Read
+every file of the folder dev/backlogs/drafts/AUDK from disk: the index PLAN_AUDK.md, DECISIONS.md, RESEARCH.md and
+every tickets/AUDK-NNN.md. The stamp dev/backlogs/readiness/AUDK/stamp.json is current and the
+mechanical gate passes; do not re-check what it checks (caps, headings, citations, Code Map paths).
+
+YOUR TASK. Read the complete plan against the repository and return every material gap at once, in
+one pass. A readiness gap is one of the classes of docs/READINESS_CLASSES.md: name the class in each
+finding. The questions behind them: does the plan match the tree; are scope and out-of-scope clear;
+is any discovery or architecture decision left open (for every write, the lock and what runs beside
+it); are the tickets executable in their order; is every ticket one shippable piece with one code
+commit - two tickets that are really one, or a plan that is really two missions, is a BLOCKER when
+one of them cannot ship alone without a loss, otherwise INFO; can every acceptance command run as
+written and fail; are the branch and Git prerequisites valid; does
+every consumer of a changed surface move with it - the auditor runs the index's grep and compares
+the count; a set missing or a count off is INFO unless a production reader the change breaks is
+missed - then a BLOCKER of class 1, named by its loss; does RESEARCH.md carry read / lock / write
+rows for every function whose write order, lock or statement set the plan changes, and one sentence
+naming the statements for a write that only carries one more column or value through existing
+statements (a later write in the same transaction that nobody opened is a finding). Classes 8 and
+11 and check 5 read only what the plan itself introduces; the project's cited procedure is not
+re-audited.
+
+THIS IS A DELTA PASS, resumed on your session at the operator's word ("a third warm pass"). The first paragraph's "every file of the folder" and the stop condition below do not apply. Read
+from disk - not from your memory of the earlier passes: the files changed since - only the carried rows below, the text their revision changed and the consumers of what that text changes; stop
+when those are read. REVISED by revision 2: DECISIONS.md (D-05's "before the paid pass" text - the sentence on where the answer is written and when it reaches the planner; D-07 - the Reviewer agent template is changed now and the migration carries a fifth op with ifRecorded; D-09 - the delta block's REVISED slot and its second paragraph, which extends the delta form to review.md § Plan readiness, the Reviewer agent, /pnp:plan Step 6's read and triage, /pnp:review Step 4; D-10's blockquote - reworded first sentence and one added sentence), RESEARCH.md (fact 19 and one consumer bullet), the index PLAN_AUDK.md (Scope In / Out, step 6, Closing greps S5, S15, S16, S17) and tickets/AUDK-001.md (rows W18, W24, W27, W31, W32 changed; rows W35-W39 new; the Acceptance lines of W24, the Risk threshold and the Stop condition follow). Search the tree independently for the consumers of what W35-W39 and the fifth migration op change. A finding outside that scope is no row: name it in one line under the table, after "outside the
+delta:", uncounted.
+
+YOUR PASS-2 TABLE, carried verbatim with the COO's disposition (also the file
+dev/backlogs/readiness/AUDK/round-2.md; pass 1's table is dev/backlogs/readiness/AUDK/round-1.md):
+
+| id | class | property the plan must have | evidence | hint | disposition |
+|---|---|---|---|---|---|
+| B1 | NOTED | Class 11: D-05 now calls for a new stamp after every recorded answer, including a confirmation. | dev/backlogs/readiness/AUDK/round-1.md:9; dev/backlogs/drafts/AUDK/DECISIONS.md:123–130 | — | noted |
+| B2 | CLOSED | Class 1: The readiness brief now limits a delta pass to carried rows, revised text and its consumers. D-09 preserves the whole-plan form for cold passes. | dev/backlogs/drafts/AUDK/DECISIONS.md:161–172; dev/backlogs/drafts/AUDK/tickets/AUDK-001.md:53–55 | — | closed |
+| B3 | OPEN | Class 1: A Claude-hosted follow-up must honor the offered delta scope. W30 sends a fresh Reviewer the delta brief, but the installed agent still orders it to read every file, and the review stage repeats that instruction. The fresh agent also receives no explicit list of revised passages. The operator can still pay for a whole-plan read or receive a verdict that misses part of the revision. | dev/backlogs/drafts/AUDK/tickets/AUDK-001.md:53–56; dev/backlogs/drafts/AUDK/PLAN_AUDK.md:29; templates/agents/reviewer.md.tmpl:40–47,90–100; templates/doctrine/review.md.tmpl:31–39; skills/plan/SKILL.md:257–263 | Align the rendered Reviewer and review stage with the brief's scope, and supply the changed paths and sections on a fresh dispatch. | fixed - D-09 extended: the delta form carries a REVISED slot (W27); review.md § Plan readiness (W35) and the Reviewer agent's plan-readiness paragraph (W36) say the brief's delta form is the scope; the migration re-renders the Reviewer agent where it is recorded (D-07 amended, W24) |
+| B4 | CLOSED | Class 1: The planner's unresolved product questions now enter the pre-pass dialog through handoff items 4 and 6. | dev/backlogs/drafts/AUDK/DECISIONS.md:123–136; dev/backlogs/drafts/AUDK/tickets/AUDK-001.md:44–46 | — | closed |
+| B5 | CLOSED | Class 11: D-10 sends a changed in-scope answer to the planner before approval, and the ROUND FILE slot tells the planner to apply it. The revision step restamps the plan. | dev/backlogs/drafts/AUDK/DECISIONS.md:176–184; dev/backlogs/drafts/AUDK/tickets/AUDK-001.md:57–59; skills/plan/SKILL.md:252–255 | — | closed |
+| B6 | OPEN | Class 10: The revised report distinguishes product and engineering decisions, but triage still sends any disputed recorded decision to the operator. D-10 then requires the operator's answer to close it. A disputed engineering decision recorded by the COO can still become an operator dialog. | dev/backlogs/drafts/AUDK/DECISIONS.md:77–81,176–184; skills/plan/SKILL.md:245–250; templates/doctrine/plan.md.tmpl:111–121 | Align both triage rules with the report's product and engineering distinction. | rejected: two different rows. D-04's report text speaks of a decision LEFT OPEN to the Writer - an engineering one is the COO's to settle. A RECORDED decision the auditor DISPUTES goes to the operator on purpose, the COO's own included: the core's standing rule "A disputed DESIGN decision is a disputed blocker, and it stops the loop ... That goes to the operator" (templates/ORCHESTRATOR.md.tmpl § Escalation) - the party tempted to skip the escalation does not decide it. This plan does not change that rule |
+| B7 | CLOSED | Class 1: W34 updates the core approval summary to use readiness rows by kind. | dev/backlogs/drafts/AUDK/DECISIONS.md:185–187; dev/backlogs/drafts/AUDK/tickets/AUDK-001.md:60 | — | closed |
+| B8 | CLOSED | Class 12: D-04 now gives structural losses precedence over behavior and decision kinds, preserving eligibility for the structural-risk trigger. | dev/backlogs/drafts/AUDK/DECISIONS.md:64–70,91–92; dev/backlogs/readiness/AUDK/both-ways-check.md:33–39 | — | closed |
+| B9 | BLOCKER | Class 11: The first answer to a previously undecided product question must reach the ticket. The new Step 5 covers questions with no existing decision, but tells the COO to write into an existing decision and sends only a changed answer to the planner. A first answer can leave the ticket without the behavior the operator selected. | origin: born of the revision; dev/backlogs/drafts/AUDK/DECISIONS.md:123–136; templates/briefs/planner.md:3–4,31–33; skills/plan/SKILL.md:159–162 | Create a decision for the first answer and have the planner apply it before restamping. | fixed - D-05's "before the paid pass" text: a new decision where the question had none, and an answer that changes or adds a behaviour goes to the planner (W18) |
+| B10 | BLOCKER | Class 11: An `asked` finding that names a product loss must stay open until the revised plan removes that loss. D-10 closes every `asked` row on the answer alone. If the operator confirms an existing behavior that the finding shows can expose another tenant's data, the row can close without a revision and the plan can land with the exposure intact. | origin: born of the revision; dev/backlogs/drafts/AUDK/DECISIONS.md:176–184; templates/doctrine/plan.md.tmpl:111–124; templates/briefs/readiness-codex.md:27–30,108 | Close the choice on the answer. Close any underlying loss only once the revised plan addresses it. | fixed - D-10's text: the answer settles the choice; a loss the row names stays the row's until the revised plan removes it or the answer shows it is not there (W31, W32) |
+| B11 | BLOCKER | Class 1: The COO must receive the delta brief's uncounted `outside the delta:` notice. W27 adds the notice, but `/pnp:plan` reads only the blocker line and table rows, and `/pnp:review` relays only those same fields. Both paths discard the notice. | origin: born of the revision; dev/backlogs/drafts/AUDK/DECISIONS.md:164–168; skills/plan/SKILL.md:233–245; skills/review/SKILL.md:567–570 | Read and relay the notice separately from the counts. | fixed - D-09 extended: /pnp:plan Step 6 reads the "outside the delta:" lines (W37) and writes them under the round file's table (W38); /pnp:review Step 4 relays them (W39) |
+| I1 | INFO | Class 1: S5 omits the operator protocol's accurate short description of the two triggers. S15 lists two locations without a reproducible grep or count. An independent multiline search found both. | origin: born of the revision; dev/backlogs/drafts/AUDK/PLAN_AUDK.md:84,94; docs/OPERATOR_PROTOCOL.md:111–115; templates/doctrine/plan.md.tmpl:115–116; skills/plan/SKILL.md:248–250 | Add the operator protocol reader and record the two-hit multiline grep for S15. | note: land |
+
+For each row above that was OPEN or a new BLOCKER in pass 2 (B3, B6, B9, B10, B11): CLOSED if the revised text really carries the property, OPEN with evidence
+if not - a disposition that only names a worklist item is CLOSED only if that item's text carries
+the property; a row disposed `rejected` is CLOSED if the refutation holds against the tree and OPEN with evidence if it does not. Rows already CLOSED or NOTED in pass 2 are not re-judged. A BLOCKER disposed `note: land` or `note: drop` is marked NOTED, never OPEN,
+and is counted in neither CLOSED nor OPEN. Every NEW finding declares in its evidence cell why
+the earlier passes could not see it: "origin: born of the revision" or "origin: a fact the earlier passes did not open"; a new finding without that origin is
+a contract violation, reported separately below the table.
+
+TEST POLICY: dev/PROJECT_OVERRIDES.md, section "Test policy", and the document it names, dev/VERIFY_RUNBOOK.md
+The project decides what is tested and at which layer; read that policy before you judge a ticket's
+tests. A demand for a test the policy excludes is INFO, never a BLOCKER. The floor no policy lowers:
+a behavior that writes stored data, computes money, or sits on a migration, access-policy, grants,
+auth or permission-model surface always owes its proof.
+
+PRODUCT STAGE: none
+**The project's product stage** - its overrides document's § Product stage, named on the brief's
+`PRODUCT STAGE:` line - says what this stage does not ask for and what stays mandatory. A finding
+about something it lists as not asked is a note, never a blocker; what it lists as mandatory is not
+loosened; it never lowers the floor. Where the line reads `none`, the pass is judged without it.
+
+THE BLOCKER CONTRACT. At both audits - plan readiness and code review - a BLOCKER names what is lost
+if the work runs exactly as written, with its evidence (`file:line`, opened). The losses: stored
+data or money wrong; an access, tenancy or permission hole; a migration that fails, cannot be
+applied, or blocks live traffic while it waits for or holds its lock; a race or a lock order that
+loses, duplicates or deadlocks a write; something the user sees wrong or cannot do; a decision left
+to the Writer; a proof that does not test the ticket's own product property - its assertion stays
+green when the property is broken, or it probes another object than the one the ticket changes. The
+brief's risk threshold picks which of them block.
+
+A finding about how the plan or the diff is worded, ordered, proven, evidenced or recorded names no
+loss: it is a NOTE (an INFO row at readiness). So is a command that cannot run as written, a missing
+grep or count, a procedure restated or missing, the form of a table or a row, and the gate that
+collects a proof's result - which specs run together, the baseline, what a comparator requires,
+which artifacts QA gets. A note opens no revision and no pass: at readiness the live planner lands
+it beside a revision, or alone without it counting as one, or the COO drops it; at the code pass it
+is listed in the record and settled at the close (§ Test findings on confirmed code). The cost is
+accepted: a wrong command is caught when the ticket runs, with the code audit behind it.
+
+**Its suppression dual:** a finding of form whose consequence IS a loss - a step order that fails a
+migration, a pointer that sends the Writer to the wrong file, a production reader the change
+breaks - is a blocker, named by that loss; a test the change breaks is a note at readiness, because
+it fails at the run. Nothing here lowers the floor (§ The project's test policy and the auditor) or
+the dual of § Test findings on confirmed code: at the code pass, a test that failed, a test skipped
+or narrowed to get green, and a VERIFY row or project verify command that was not run stay
+blockers; a missing red run is not one (§ Test quality), whatever the ticket or the brief demands.
+
+INFO never causes a revision. Out of scope: wording, formatting, `file:line` precision in explaining
+context, the size of the prose, and the design choices the decisions record as the operator's. The
+hint column is a hint; the finding is the property.
+
+Wording, formatting and `file:line` precision are INFO, never BLOCKER. The test for a row: executed
+exactly as written, what does the product, its data or its user lose - or what must the Writer
+decide alone? A named loss -> BLOCKER. None -> INFO. INFO examples, rows that belong under I<n>
+whatever their count:
+- a worklist pointer that names the right file and symbol at a line a few lines off;
+- a sentence that could be shorter, a heading that could be renamed, a list that could be a table;
+- a decision cited by number where the cited text makes the number recoverable;
+- an acceptance command whose target is right and whose difference is cosmetic (a flag, an order);
+- a risk the plan already names, restated as a reminder;
+- an improvement the plan does not need in order to be executable;
+- a procedure restated or missing in the plan;
+- an acceptance command that cannot run as written;
+- a closing-grep set missing where no consumer is missed;
+- read / lock / write rows missing for a write whose order, lock and statements do not change;
+- the form of a table, a row or a record.
+A pass that returns zero INFO over a plan carrying any of the above has misfiled them as BLOCKERs.
+
+OUTPUT SHAPE - exactly this and nothing else:
+
+| id | class | property the plan must have | evidence | hint |
+|---|---|---|---|---|
+| B1 | BLOCKER | Class <n>: ... | file:line; ... | ... |
+| I1 | INFO | ... | file:line | ... |
+
+BLOCKERS: <n> INFO: <m>
+CLOSED: <k> OPEN: <j> - n counts NEW blockers, j the carried rows still OPEN
+
+STOP CONDITION. Stop when every file of the folder has been read from disk, every ticket has been
+read against the tree it names, and the consumers of every surface the plan changes have been
+searched.
+
+RISK THRESHOLD. A BLOCKER (or, on a later pass, an OPEN row) blocks the landing; INFO does not.
+
+Read-only: report; do not edit anything.
