@@ -24,15 +24,21 @@ guards the first is `plan.md` § Plan readiness review.
 
 Read the complete folder against the tree and check only the six readiness checks of that section -
 the classes of `docs/READINESS_CLASSES.md` (class 15: for every write, the lock and what runs beside
-it).
+it). On a delta pass the scope is the brief's delta form - the carried rows, the revised text it
+lists and their consumers - not the complete folder.
 
 **The blocker contract.** What a BLOCKER is and what is a NOTE - an INFO row here - is
 § A blocker names a loss; the shipped readiness brief carries that text and its INFO examples.
 INFO never causes a revision. Wording, formatting, `file:line` precision in explaining context and
 the design choices the decisions record as the operator's are out of scope; the hint is a hint,
-never the finding. The output is one findings table
+never the finding. At readiness "a decision left to the Writer" includes a decision about what the
+user sees, does or loses that the decisions do not record as the operator's - his words or a dialog
+answer: a `decision` row, which the COO disposes `asked`. A design choice the decisions do record
+as the operator's stays out of scope. The output is one findings table
 `| id | class | property the plan must have | evidence | hint |` and one line
-`BLOCKERS: <n> INFO: <m>`, nothing else (pass 2 adds `CLOSED: <k> OPEN: <j>`). Do not require a
+`BLOCKERS: <n> INFO: <m>`, nothing else (pass 2 adds `CLOSED: <k> OPEN: <j>`; a delta pass
+adds, under them, the `outside the delta:` lines its brief asks for). The class cell of a BLOCKER
+row carries one loss word, listed in the shipped readiness brief's output shape. Do not require a
 universal DoR/DoD, create an audit document, or review formatting for its own sake. The project's
 test policy binds this pass as it binds the code pass (§ The project's test policy and the auditor):
 a demand for a test the policy excludes is INFO.
@@ -83,7 +89,16 @@ accepted: a wrong command is caught when the ticket runs, with the code audit be
 **Its suppression dual:** a finding of form whose consequence IS a loss - a step order that fails a
 migration, a pointer that sends the Writer to the wrong file, a production reader the change
 breaks - is a blocker, named by that loss; a test the change breaks is a note at readiness, because
-it fails at the run. Nothing here lowers the floor (§ The project's test policy and the auditor)
+it fails at the run. At readiness two more findings are notes, because each is caught later at no
+loss. A proof the ticket has yet to write - the plan's description of a new test whose assertion
+could stay green, or that probes another object - is judged at the code pass, where the test
+exists; the planner lands the sharper description as a note. A break the project's own compile or
+type-check step reports - a type that does not admit a new value, a caller that does not pass a new
+argument, a removed field a caller still reads - stops the Writer's first run. Neither reaches: a
+floor behaviour for which the plan names no proof at all; an existing test the plan relies on as its
+proof; a proof no in-scope surface can observe (`ticket.md` § Proof-surface feasibility); a reader
+that breaks only when the product runs; a project whose verify commands carry no compile or
+type-check step. Nothing here lowers the floor (§ The project's test policy and the auditor)
 or the dual of § Test findings on confirmed code: at the code pass, a test that failed, a test
 skipped or narrowed to get green, and a VERIFY row or project verify command that was not run stay
 blockers; a missing red run is not one (§ Test quality), whatever the ticket or the brief demands.

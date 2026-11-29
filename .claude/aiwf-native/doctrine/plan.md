@@ -57,14 +57,17 @@ security/external risk or cost, or an irreversible outcome.
 scan-tier agents in a fresh context, BEFORE the first sentence of the plan: the Code Map, what the
 code does today, and the consumers and adjacent contracts of every touched surface, as pointers ->
 `DECISIONS.md`: numbered decisions, a Deferred list and Open Questions; an open question stops the
-cycle until the operator answers, and an unknown is never written down as an assumption -> the COO
-decides the plan's ticket count from the roadmap entry's Size and the research, as a decision with
-one reason, before the planner -> the planner agent writes `<plansDir>/drafts/<ABBR>/` (the index,
+cycle until the operator answers, and an unknown is never written down as an assumption -> where
+the plan changes what the user sees, its shape shown to the operator with an alternative and its
+cost, before the planner (`/pnp:plan` Step 3) -> the COO decides the plan's ticket count from the
+roadmap entry's Size and the research, as a decision with one reason, before the planner -> the planner agent writes `<plansDir>/drafts/<ABBR>/` (the index,
 which declares that count, at most that many tickets with their six fields and a Code Map, the gates
 each ticket passes in order) and returns a structured handoff - which decision lands in which
 ticket, the dependencies checked, the risks left, the evidence
-pointers; the COO reads the files and does not write the plan -> the mechanical gate -> ONE
-readiness pass -> the COO's triage -> at most 2 revisions -> the operator's approval -> the landing
+pointers; the COO reads the files and does not write the plan -> the mechanical gate -> every
+decision about what the user sees that carries no operator word put to him (`/pnp:plan` Step 5) ->
+ONE readiness pass -> the COO's triage -> at most 2 revisions -> the operator's approval -> the
+landing
 (guard (e), `ORCHESTRATOR.md` § Operator-interaction guards).
 
 **The mechanical gate.** `scripts/engine/plan-gate.js --stamp <folder>` checks the folder contract -
@@ -86,7 +89,8 @@ it cannot prove the plan is good.
 brief is the `COVERED BY:` line, `Class: plan`, `PLAN: <folder>` and the shipped readiness brief,
 whose `TEST POLICY:` line names the project's test policy to the auditor (`review.md` § The
 project's test policy and the auditor).
-The auditor reads the complete folder against the tree and returns every material gap at once; the
+The auditor reads the complete folder against the tree -
+on a delta pass, the scope of the brief's delta form - and returns every material gap at once; the
 output contract (one findings table, one `BLOCKERS: <n> INFO: <m>` line, what a BLOCKER is, what is
 out of scope) is `review.md` § Plan readiness (before implementation). A readiness
 pass runs only through `/pnp:plan` Step 6, which applies `/pnp:review` Step 3's dispatch mechanics
@@ -97,7 +101,11 @@ refutation / deferred / asked / `note: land` / `note: drop` (a BLOCKER row that 
 landed or dropped like INFO, with no revision counted; a notes-only handoff to the live planner is
 no counted revision) - in `<plansDir>/readiness/<ABBR>/round-<N>.md`: the table verbatim
 plus a disposition column. A finding that disputes a recorded decision goes to the operator, not
-into a revision. The planner writes the fix. A revision closes the blockers it was handed and adds
+into a revision. An `asked` row is answered by the operator: the COO writes the answer into the
+decision and beside the row, and a behaviour it changes
+goes to the live planner with the revision, before the approval. The answer settles the choice; a
+loss the row names stays the row's until the revised plan removes it or the answer shows it is not
+there. The planner writes the fix. A revision closes the blockers it was handed and adds
 nothing new. **A finding that opens new surface** - one that can be answered only by something the
 plan does not have: a lock, a helper, a new write path, a collection written by another path - takes
 one of two dispositions, by name: `deferred to the next plan` (the surface leaves this plan's scope;
@@ -107,15 +115,16 @@ loss and is closed by wording, a command, a pointer or a property the plan alrea
 the revision; one that names no loss is `note: land` or `note: drop`. A revision that does not
 reduce the count of carried OPEN rows stops the cycle and goes to the operator; a blocker born of
 added scope is named separately, never counted as carried. The auditor's cut question
-(`docs/READINESS_CLASSES.md` class 16, under check 4 below): every ticket is one shippable piece with
+(`docs/READINESS_CLASSES.md` class 16): every ticket is one shippable piece with
 one code commit - two tickets that are one, or a plan that is two missions, is a BLOCKER when one of
 them cannot ship alone without a loss (`review.md` § A blocker names a loss); otherwise a note.
 
 **Pass economy.** Pass 1 rides the plan's standing word. A second pass runs only on the operator's
 own explicit word, and only when pass 1 returned a BLOCKER that
 reverses a decision the operator made - a `D-NN` carrying the operator's words or a dialog answer -
-or the COO names a risk - security, tenancy, concurrency, transactions - after a substantive
-revision; its brief carries `round-1.md` verbatim (`ticket.md` § Fail aggregation). **Its
+or the COO names a risk - security, tenancy, concurrency,
+transactions: the `data`, `access`, `migration` and `race` rows - after a substantive revision; its
+brief carries `round-1.md` verbatim (`ticket.md` § Fail aggregation). **Its
 suppression dual:** a BLOCKER that
 reverses a COO decision is a revision, never a second pass. `review.plan.passes` is the
 ceiling (factory 2) and no pass runs beyond it without the operator's explicit word; at `0` the plan
@@ -126,6 +135,21 @@ folder, the earlier round files carried as history, the ceiling counted from it 
 session would be reading a plan that no longer exists; the word that admits the mechanism is the
 word for that pass. **Its suppression dual:** a revision of wording, a command, a pointer or a
 property the plan already has keeps the resumed pass.
+
+**The result is reported by kind, never by its total.** After a pass the COO tells the operator,
+in this order: the rows on the structure - `data`, `access`, `migration`, `race` - each in one
+clause; the product questions - the `decision` rows about what the user sees, does or loses -
+which reach him as dialogs; the rows of behaviour and proof - `user`, `proof` - with the
+`decision` rows about how the thing is built, which are the COO's (`ORCHESTRATOR.md` § The
+operator does not arbitrate engineering decisions), as one count, which the planner closes in the
+revision. The total is not a verdict on the plan: a pass at full depth returns another batch on
+every cold read, so the count measures the auditor's depth, not the plan. A further pass is
+offered only on the two triggers of **Pass economy**, in one sentence naming the trigger and its
+rows, never on the count; the pass offered is the delta pass - over those rows and what their
+revision touched, on the readiness brief's delta form, resumed where the host resumes a session
+(`/pnp:review` Step 3) - never a second cold read of the whole plan. **Its suppression dual:** a
+pass the operator asks for in his own words runs as he asks - the cost gate is his; a restarted
+count (**Pass economy**) is cold by its own rule.
 
 **The session rule.** A readiness cycle starts in a fresh session. The COO session holds the plan
 index, the state and the verdict lines; it reads the approved tickets once and carries no revision
