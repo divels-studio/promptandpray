@@ -1,0 +1,108 @@
+COVERED BY: operator word "da", 2026-11-29
+Review the diff for ticket AUDK-001 on branch main.
+
+Class: code
+Ticket: AUDK-001
+
+SCOPE / DIFF:
+The working-tree diff against the scope guard, HEAD 3bc721f70a10b4804dc28e82b7f4048f3e8de620 (nothing is committed yet):
+  git diff 3bc721f70a10b4804dc28e82b7f4048f3e8de620 -- .claude-plugin CHANGELOG.md README.md docs migrations skills templates
+plus two NEW, untracked files, read whole from disk:
+  migrations/0051_audit-kinds/ops.json
+  migrations/0051_audit-kinds/NOTES.md
+Out of the diff's scope: `dev/backlogs/ROADMAP.md` (one status line, the COO's bookkeeping at the dispatch) and everything
+under `.aiwf/` and `.claude/` (the self-install is applied AFTER the commit by `/pnp:update --apply`; the rendered files
+under `.claude/aiwf-native/` still carry 0.3.25 text on purpose).
+What the ticket is: one release, 0.3.26, of this plugin. It places rule texts the operator approved - decisions D-03, D-04,
+D-05, D-09, D-10, D-11 of `dev/backlogs/active/AUDK/DECISIONS.md` - verbatim at their homes in the payload (templates of the
+rendered stage files, the readiness brief, the planner brief, two skill files, one doc), fixes one pointer (D-06), and cuts
+the release (D-07: migration `0051_audit-kinds`, the manifest entry, the version bump; the `CHANGELOG.md` 0.3.26 block and
+the `README.md` version line are the COO's prose in the same commit). The contract is the ticket file
+`dev/backlogs/active/AUDK/tickets/AUDK-001.md`: its worklist rows W01-W43 name, per row, the home, the text and the
+`DECISIONS.md` lines it is copied from; its Acceptance section holds the literal checks. The rule texts themselves are NOT
+under review as design - the operator approved them after three plan-readiness passes; a finding that disputes what an
+approved text says is out of scope. Under review: whether each text stands whole and unreworded at its named home, whether
+an old sentence was left beside its replacement so two rules now contradict, whether any site OUTSIDE the worklist restates
+a changed rule in a way that now contradicts it, whether the migration, the manifest entry and the version are correct for
+the update engine that will run them, and whether the COO's CHANGELOG block and the migration's note / NOTES.md say
+anything the diff does not do.
+
+CARRIED BLOCKERS
+none - this is pass 1
+
+EVIDENCE PACK (a selection made by the audited side - read the tree past it, run your own probes, report an incomplete
+pack as a finding):
+- The worklist: `dev/backlogs/active/AUDK/tickets/AUDK-001.md` rows W01-W43 (file:line anchors at commit c722112; the
+  payload was byte-identical between c722112 and the guard, `git diff --stat c722112 3bc721f -- docs skills templates
+  scripts schema hooks examples migrations .claude-plugin` printed nothing). The `DEC:<lines>` pointers of every row were
+  checked by the COO against the landed `DECISIONS.md` and match.
+- The plan's closing greps S1-S18: `dev/backlogs/active/AUDK/PLAN_AUDK.md` § Closing greps - which restatements move and
+  which stay on purpose (S5 names four short restatements of the pass-2 trigger that stay: `scripts/setup/aiwf-roles.mjs:577`,
+  `skills/roles/SKILL.md:133-134`, `templates/PROJECT_OVERRIDES.md.tmpl:180-182`, `docs/OPERATOR_PROTOCOL.md:113-114`;
+  `docs/CODEX_REVIEW_QA_RECIPE.md:232` names the `BLOCKERS:` line, which does not change).
+- Files changed (13 tracked payload files + 2 new): `templates/ORCHESTRATOR.md.tmpl` (W16, W34),
+  `templates/doctrine/review.md.tmpl` (W01, W07, W22, W35), `templates/agents/reviewer.md.tmpl` (W36, W40),
+  `templates/doctrine/plan.md.tmpl` (W08, W09, W19, W23, W31), `templates/doctrine/ticket.md.tmpl` (W04),
+  `templates/briefs/readiness-codex.md` (W02, W03, W06, W21, W27, W41, W42), `templates/briefs/planner.md` (W20, W33),
+  `skills/plan/SKILL.md` (W10-W13, W17, W18, W28, W32, W37, W38, W43), `skills/review/SKILL.md` (W14, W15, W29, W30, W39),
+  `docs/READINESS_CLASSES.md` (W05), `migrations/index.json` (W25), `.claude-plugin/plugin.json` (W26),
+  `migrations/0051_audit-kinds/{ops.json,NOTES.md}` (W24), `CHANGELOG.md` + `README.md:22` (the COO's).
+- Op shapes the migration copies: `migrations/0050_audit-loss/ops.json:5-8` (the three stage files and the Reviewer agent
+  with `"ifRecorded": true`), `migrations/0033_doctrine-stages/ops.json:10` (the ORCHESTRATOR.md op). The engine code that
+  executes them: `scripts/update/migrate.mjs` (the `ifRecorded` skip around :444-445, the additions-block carry around
+  :455-457), validated by `scripts/update/validate-payload.mjs`.
+- Acceptance: every line of the ticket's Acceptance section was run by the COO at the handoff (PowerShell 7, the guard
+  bound as above) and is clean - the counts are 1 where 1 is asked, the "any hit" greps print nothing, S1 has its 5 hits,
+  S2 its 2, S9 its 2.
+- VERIFY at the handoff, run once (the rows this diff owes per `dev/PROJECT_OVERRIDES.md` § Test policy, the update engine /
+  migrations row): `node scripts/update/validate-payload.mjs --plugin-root .` exit 0 (valid: 51 migrations, payload version
+  0.3.26); `node scripts/update/test-update.mjs` exit 0 (checks: 495, failures: 0);
+  `node scripts/selfcheck/aiwf-selfcheck.js --plugin-root .` exit 0 (the CI form - the fixture form's installed-version row
+  is red by construction until the post-commit self-install, `dev/VERIFY_RUNBOOK.md` Portion 1); the render dry-run
+  `node scripts/update/aiwf-update.mjs --dry-run --project-root . --plugin-root .` exit 0 (6 operations planned: four
+  renders written with project additions carried, the Reviewer agent "not on this installation (no record) - skipped",
+  the note). No test is added: the diff is prose, a migration and a bump, and no suite asserts this wording.
+- Fact-check gate (cross-reference claims of the diff's prose, one scan agent): 85 claims, 85 verified, 0 false.
+
+PRODUCT BOUNDARY CHECKS:
+- Payload stays generic: no origin-project names, no Cyrillic, no absolute paths (the provenance section of the self-check is the gate)
+- A managed-artifact change ships as a migration + version bump, never silently
+- Every operator gate that can be a native dialog is a native dialog
+
+TEST POLICY: dev/PROJECT_OVERRIDES.md § Test policy (and dev/VERIFY_RUNBOOK.md, which it names). The project decides what
+is tested and at which layer; you decide whether a test that exists is honest and whether the code is correct. The absence
+of a test the policy excludes is never a finding. The floor no policy lowers: a behavior that writes stored data, computes
+money, or sits on a migration, access-policy, grants, auth or permission-model surface always owes its proof (the stage
+file's "The project's test policy and the auditor").
+
+PRODUCT STAGE: none
+
+RISK THRESHOLD: block on - an approved text of D-03 .. D-05 or D-09 .. D-11 reworded, cut or missing at a named site; an
+old sentence left beside its replacement so two rules contradict (the old pass-2 trigger, the old approval sentence, the
+old pass-1 cell, "under check 4", "~25 lines", the old ROUND FILE slot, the core's "blocker and correction counts"); a
+site changed outside the worklist; a site outside the worklist that now contradicts a changed rule; the code pass's proof
+clause or the `BLOCKERS: <n> INFO: <m>` line moved; a migration op, the manifest entry or the version that does not match
+D-07 or that the update engine would refuse or mis-apply, or a re-render op for the Reviewer agent without `ifRecorded`;
+a CHANGELOG / note / NOTES.md statement the diff does not make true; a Cyrillic character, an origin-project name or an
+absolute path in the payload. Note only: line wrapping and line length, the wording of the pointer sentences and clauses
+the ticket itself gives (W07, W14, W19), the end punctuation of a list, the wording of the migration note where it
+summarises without contradicting.
+STOP CONDITION: stop once every changed file has been read against its worklist rows and the DECISIONS.md lines they name,
+the two new migration files against the engine code that executes them, and the consumers of each changed sentence
+searched for a contradicting restatement; do not propose redesigns and do not re-argue an approved rule text.
+BUDGET TARGET: keep the pass dense and return ALL material blockers in ONE round - aim for a single round. (This is a
+throughput target only; it does NOT change the authority minimums - the correction-round cap and the pass ceiling are
+unchanged.)
+
+OUTPUT CONTRACT (single round - return ALL material blockers at once; a later round may not raise a blocker that was
+already visible):
+  First line: exactly one of `pass` / `pass-with-notes` / `fail`
+  (per the review stage file at D:/promptandpray/.claude/aiwf-native/doctrine/review.md, read IN FULL before the pass).
+    - `pass`            = no blocker at or above the risk threshold; nothing left to note.
+    - `pass-with-notes` = acceptable now; only notes on tests (the stage file's "Test findings on confirmed code": a weak
+                          or missing test over code you confirmed correct is a note, never a blocker; on the floor of the
+                          TEST POLICY slot it is a REQUIRED note - list those under their own heading) or narrow, local,
+                          non-blocking notes remain.
+    - `fail`            = at least one blocker at/above threshold. List blockers first (each with file:line and why it
+                          blocks), then non-blocking notes, then the exact next action.
+  Do not fix anything - you are read-only. Report only.

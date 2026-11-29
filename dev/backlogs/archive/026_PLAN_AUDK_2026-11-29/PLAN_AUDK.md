@@ -43,7 +43,7 @@ Out (DECISIONS § Deferred and § The three questions "what must stay"):
 
 | ref | title | implements | status | record |
 |---|---|---|---|---|
-| AUDK-001 | The three parts, the pointer fix, migration 0051, manifest entry and bump to 0.3.26 | D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-09, D-10, D-11 | open | - |
+| AUDK-001 | The three parts, the pointer fix, migration 0051, manifest entry and bump to 0.3.26 | D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-09, D-10, D-11 | closed 2026-11-29 (`e293aa4`, self-install `0dabf42`) | `records/AUDK-001.md` |
 
 Order and gates (one ticket, in order):
 
