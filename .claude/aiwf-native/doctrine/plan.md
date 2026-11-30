@@ -55,9 +55,11 @@ security/external risk or cost, or an irreversible outcome.
 
 **The cycle.** One roadmap entry per idea (`<plansDir>/ROADMAP.md`) -> research by one or two
 scan-tier agents in a fresh context, BEFORE the first sentence of the plan: the Code Map, what the
-code does today, and the consumers and adjacent contracts of every touched surface, as pointers ->
-`DECISIONS.md`: numbered decisions, a Deferred list and Open Questions; an open question stops the
-cycle until the operator answers, and an unknown is never written down as an assumption -> where
+code does today, and the consumers of the affected business path and of every changed public, data
+or access contract, as pointers -> `DECISIONS.md`: numbered decisions, a Deferred list and Open
+Questions - only a business input or a material choice the operator alone can give, which waits for
+his answer; a factual or feasibility unknown is settled in the tree or at execution, unless it
+invalidates the plan -> where
 the plan makes a choice that changes what is saved, billed, disclosed, refused or available to the
 user, one conversation with the operator over the current screen or a concrete example, before the
 planner (`/pnp:plan` Step 3) -> the COO decides the plan's ticket count from the
@@ -73,7 +75,9 @@ landing
 **The mechanical gate.** `scripts/engine/plan-gate.js --stamp <folder>` checks the folder contract -
 the index, the declared ticket count (`Tickets: <n> - <reason>` in the index; absent -> 3; a
 malformed line refuses), the configured ticket byte cap (`plan.ticketByteCap`, factory 6,144) per
-ticket (its header `Status:` line not counted), the six headings, every decision of this plan cited,
+ticket (its header `Status:` line not counted; in a landed folder under `<plansDir>/active/` a
+ticket its previous stamp names is not held to it - it passed the cap in force when it was
+stamped), the six headings, every decision of this plan cited,
 cross-references resolved, no bare open item, Code Map paths that exist, and every
 `Side by side: <REF>, <REF>[, <REF> ...]` line of the index (column 0; two or more tickets that run
 beside each other; no line -> nothing checked): a malformed line, an unknown or repeated ref, or a
@@ -117,8 +121,10 @@ the revision; one that names no loss is `note: land` or `note: drop`. A revision
 reduce the count of carried OPEN rows stops the cycle and goes to the operator; a blocker born of
 added scope is named separately, never counted as carried. The auditor's cut question
 (`docs/READINESS_CLASSES.md` class 16): every ticket is one shippable piece with
-one code commit - two tickets that are one, or a plan that is two missions, is a BLOCKER when one of
-them cannot ship alone without a loss (`review.md` § A blocker names a loss); otherwise a note.
+one code commit, judged against the approved release boundary - tickets released together need not
+each ship alone; two tickets that are one, or a plan that is two missions, is a BLOCKER when one of
+them cannot ship within that boundary without a loss (`review.md` § A blocker names a loss);
+otherwise a note.
 
 **Pass economy.** Pass 1 rides the plan's standing word. A second pass runs only on the operator's
 own explicit word, and only when pass 1 returned a BLOCKER that
@@ -131,7 +137,7 @@ reverses a COO decision is a revision, never a second pass. `review.plan.passes`
 ceiling (factory 2) and no pass runs beyond it without the operator's explicit word; at `0` the plan
 gets no auditor, which `/pnp:roles` prints as `no auditor`.
 
-**The result is reported by kind, never by its total.** After a pass the COO tells the operator,
+**The result is reported by kind.** After a pass the COO tells the operator,
 in this order: the rows on the structure - `data`, `access`, `migration`, `race` - each in one
 clause; the product questions - the `decision` rows - which reach him as dialogs; the rows of
 behaviour and proof - `user`, `proof` - as one count, which the planner closes in the revision. A further pass is
@@ -159,8 +165,9 @@ The readiness review checks only:
    atomic conditional update) do not keep it (`docs/READINESS_CLASSES.md` class 15);
 4. tickets/steps are executable in the correct dependency order;
 5. acceptance criteria are sufficient - the outcome each ticket must show; the literal commands,
-   the test matrix and the `file:line` worklist are the Writer's at the ticket, and exact shapes are
-   owed only for a contract two separately shipped parts must agree on;
+   the test matrix and the `file:line` worklist are the Writer's at the ticket; stable semantics are
+   owed for a contract two separately shipped parts must agree on, and for a persistent-data, an
+   authorization or an external contract even when one ticket ships both halves;
 6. branch, worktree, and Git prerequisites are valid.
 
 The approved plan is the durable Git authority after the operator approves execution.
