@@ -238,11 +238,14 @@ the project's overrides document names. **Its suppression dual:** units that dep
 result, or that those limits forbid together, run one after the other.
 
 **Discovery precedes dispatch.** When the delegation triggers are met, the COO runs the cheap-agent
-discovery BEFORE authoring the R2/R3 brief, and the brief carries the harvested evidence: a concrete
-worklist with `file:line` pointers, not reading assignments. A Writer that must scan broadly to learn
-WHAT to change is the symptom of a defective brief. Every definition the ticket changes gets a
+discovery BEFORE authoring the R2/R3 brief, and the brief carries the harvested evidence: `file:line`
+pointers where the Writer acts on a contract named below, not reading assignments and not an
+exhaustive list. A Writer that must scan broadly to learn WHAT to change is the symptom of a
+defective brief. A definition whose MEANING the ticket changes and that code outside the ticket's
+own files consumes - an exported helper, a stored or transmitted shape, an access rule - gets a
 consumer grep over source, tests and scripts before dispatch; the zero-hit result, with the exempt
-list named, closes that enumeration. The exempt list names non-callers only - a comment, a doc, a
+list named, closes that enumeration. None is owed for a rename, a removal or a re-typing the
+project's compile or type-check step reports, nor for a file-local definition. The exempt list names non-callers only - a comment, a doc, a
 fixture quoting the name; a caller is never exempt by its purpose.
 
 **Four countable tripwires.** (1) **Anything outside the repository is agent work per se**:
@@ -386,7 +389,8 @@ Eight rules.
   notification that lets the dispatch follow in the same turn. The ticket's CONTENT stays the
   COO's call; its START never is. A ticket born mid-work has its questions - a product choice -
   asked first, and the plan is committed ONCE after the answers; with no answer in
-  the same session it is committed with the question recorded as open. A yes covers the one concrete
+  the same session it is committed with the question recorded as open. A question the operator
+  skipped is not "no answer": that work pauses, and nothing of it is committed until he answers. A yes covers the one concrete
   action its question named: a bundled "and then X" is not a word for X, a skipped "shall I apply?"
   stays unanswered, and a role or config change takes its own apply word on a question naming
   exactly that change.

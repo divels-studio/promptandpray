@@ -97,12 +97,21 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/native/sh/aiwf-roles.sh" \
 If the resolver exits non-zero, it printed the reason to stderr - stop and report the
 misconfiguration; do not guess a host.
 
-## Step 1 - Confirm the Writer `.spec` exists (else return to Writer)
+## Step 1 - Confirm the Writer `.spec` exists for the behaviour criteria (else return to Writer)
 
-Confirm a `.spec` covering this ticket's acceptance criteria exists (or was extended for it) - under
-`{{config.verify.e2e.cwd}}/{{config.verify.e2e.specDir}}`. If **no** spec covers the criteria, **do
-not run QA** - return the ticket to the **Writer** to author/extend the `.spec` first, then resume
-at Step 2.
+Confirm a `.spec` covering this ticket's behaviour criteria exists (or was extended for it) - under
+`{{config.verify.e2e.cwd}}/{{config.verify.e2e.specDir}}`. If **no** spec covers them, **do not run
+QA** - return the ticket to the **Writer** to author/extend the `.spec` first, then resume at Step 2.
+
+**A visual criterion needs no spec.** A criterion about how a screen looks is satisfied by a
+screenshot - of the passing run when the project's runner config keeps them, or one the COO or the
+operator took of the running app - or by a live look; the screenshot or look that closes it is its
+evidence, and no other role compares it again. It is judged against the reference the brief names -
+an entry of the project's UI canon or register, or the shared component - never against the judge's
+own taste; with no reference named it is a note, "no reference", never a fail. A spec is owed only
+for behaviour that needs browser-and-server proof (the project's test policy). This route creates no
+QA pass: an `E2E: no` ticket has none, and its visual criteria close on the COO's own look or the
+operator's live look at the close, recorded in the record.
 
 ## Step 2 - Orchestrator runs the E2E suite (browser lives here, not in the review engine)
 
@@ -143,7 +152,8 @@ Why the two flags (do not drop them):
 - the JSON report, **always** (config reporter) - the evidence of a passing test;
 - `{{config.verify.e2e.outputDir}}/**/trace.zip` - a trace per FAILED test (`--trace
   retain-on-failure`); none for a passing one;
-- screenshots - **only on failure** (also embedded in the trace);
+- screenshots - of a failed test (also embedded in the trace), and of a passing one when the
+  project's runner config keeps them;
 - the declared RED run - the JSON report of the Writer's own first run of the spec it adds, written
   by the same config reporter and copied by the Writer to `<scratchDir>/<REF>-e2e-red.json`.
 
@@ -177,7 +187,8 @@ under `{{config.verify.e2e.outputDir}}/**/trace-extracted/` for QA to Read/Grep 
 - the JSON report - **always**; it is the evidence of a passing test;
 - `{{config.verify.e2e.outputDir}}/**/trace-extracted/` - the **unzipped** trace internals per
   FAILED test (Step 2b), passed when it exists. Pass this dir, **not** the `.zip`;
-- screenshots - **only on failure** (also embedded in the trace);
+- screenshots - of a failed test, and of a passing run where present (the evidence of a visual
+  criterion, Step 1);
 - the declared RED run's report, `<scratchDir>/<REF>-e2e-red.json` - the evidence the spec can fail.
 
 ## Step 3 - Build the QA brief (which artifacts, criteria, thresholds, verdict contract)
@@ -201,7 +212,7 @@ EVIDENCE (read-only - do NOT run a browser, do NOT start a server):
     - Trace internals (present per FAILED test only, UNZIPPED - Step 2b; omit the line when no test failed):
       <abs path>/**/trace-extracted/
       (Read/Grep the .trace/.network files directly - the Claude QA host cannot open a .zip)
-    - Screenshots: only if a test FAILED (also embedded in the trace) - read only if present.
+    - Screenshots: of a FAILED test (also embedded in the trace), and of a passing run where present - the evidence of a visual criterion; read only if present.
     - RED run (the spec's first run, before the change): <abs path of <scratchDir>/<REF>-e2e-red.json> - or `RED run: none - because <reason>` when the pre-change tree could not be run.
   Judge a passing test from the JSON report, a failed one from the JSON + its trace internals,
   against the criteria below. A passing test without a trace is complete evidence, never a gap.
@@ -216,7 +227,9 @@ setup, unless the ticket brief overrides it. Reference the env var NAMES only - 
 literal credentials into a brief.
 
 ACCEPTANCE CRITERIA (observable behavior to verify from the evidence):
-<the exact, testable runtime/UI criteria from the ticket brief>
+<the exact, testable runtime/UI criteria from the ticket brief; a visual criterion names its
+reference - a UI canon or register entry, or the shared component - and is judged from a
+screenshot against it; with no reference named it is a note "no reference", never a fail>
 
 RISK THRESHOLD: <which defect severity blocks - e.g. "block on broken flow / wrong data /
 auth or isolation leak; note-only for cosmetic">

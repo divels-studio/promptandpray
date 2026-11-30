@@ -1,6 +1,6 @@
 Ticket: <REF>
 Read `<plansDir>/active/<ABBR>/tickets/<REF>.md` and the files its Code Map names; that ticket is the whole contract - outcome, scope, acceptance, risk threshold, stop condition, verify.
-Stop conditions in every ticket: an old test's expectation or a recorded bar - stop and hand back before any write; the COO escalates and amends the ticket text at the close. A file outside the Code Map is touched only where the outcome needs it, and is named in the hand-back.
+Stop conditions in every ticket: an old test's expectation or a recorded bar - stop and hand back before any write; the COO escalates and amends the ticket text at the close. An ordinary file outside the Code Map that the outcome needs may be touched, and is named in the hand-back; before a file of another live workstream, or a change that crosses an escalation boundary (`ORCHESTRATOR.md` § Escalation), stop and hand back.
 Scope guard: HEAD <literal hash, `git rev-parse HEAD` at this dispatch> - the diff you hand back is the diff against it.
 Expected red set: <the baseline-red tests by name of every file in the verify line, or none> (the expected red set of `ORCHESTRATOR.md` § Verifying failure claims).
 RED run (an `E2E: yes` ticket only; drop this line for `E2E: no`): right after the first, red run of the spec you add, copy the runner's JSON report to `<scratchDir>/<REF>-e2e-red.json`, or write `RED run: none - because <reason>` in the hand-back when the pre-change tree could not be run.

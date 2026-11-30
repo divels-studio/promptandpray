@@ -12,9 +12,9 @@ Where a class of docs/READINESS_CLASSES.md fits a finding, name it.
 
 <pass 2 only - delete on pass 1:
 <delta pass only - delete on pass 1 and on a cold later pass:
-THIS IS A DELTA PASS. YOUR TASK and the stop condition below do not apply. Read from disk only the
-carried rows below, the text their revision changed and the consumers of what that text changes;
-stop when those are read.
+THIS IS A DELTA PASS. Only the source scope changes: YOUR TASK and its threshold hold. Read from
+disk only the carried rows below, the text their revision changed and the consumers of what that
+text changes; stop when those are read.
 REVISED: <COO-filled - the files and sections the revision changed>. A finding outside that scope
 is no row: name it in one line under the table, after "outside the delta:", uncounted.>
 YOUR PASS-1 FINDINGS, carried verbatim with the COO's disposition (also the file
@@ -89,8 +89,8 @@ the operator's - his words or a dialog answer - is a `decision` row, which the C
 A design choice the decisions do record as the operator's stays out of scope.
 
 Wording, formatting and `file:line` precision are INFO, never BLOCKER. The test for a row: executed
-exactly as written, what does the product, its data or its user lose - or what must the Writer
-decide alone? A named loss -> BLOCKER. None -> INFO. INFO examples, rows that belong under I<n>
+exactly as written, what does the product, its data or its user lose? A named loss -> BLOCKER. None
+-> INFO. INFO examples, rows that belong under I<n>
 whatever their count:
 - a worklist pointer that names the right file and symbol at a line a few lines off;
 - a sentence that could be shorter, a heading that could be renamed, a list that could be a table;
@@ -103,7 +103,6 @@ whatever their count:
 - the form of a table, a row or a record;
 - the described assertion of a test the ticket has yet to write, which could stay green;
 - a break the project's compile or type-check step reports.
-A pass that returns zero INFO over a plan carrying any of the above has misfiled them as BLOCKERs.
 
 OUTPUT SHAPE - exactly this and nothing else:
 
@@ -119,10 +118,9 @@ BLOCKERS: <n> INFO: <m>
 The class cell of a BLOCKER row carries, after the word BLOCKER,
 ONE loss word from this list and no other: `data` (stored data or money wrong), `access` (an access,
 tenancy or permission hole), `migration`, `race` (a race or a lock order that loses, duplicates or
-deadlocks a write), `user` (something the user sees wrong or cannot do), `decision` (a decision left
-to the Writer, or one about what the user sees that the decisions do not record as the operator's),
-`proof`. A `decision` row is only a choice that changes what is saved, billed, disclosed, refused or
-available to the user. A row that fits none of them names no loss: it is INFO. A row that
+deadlocks a write), `user` (something the user sees wrong or cannot do), `decision` (a choice that
+changes what is saved, billed, disclosed, refused or available to the user, left to the Writer or
+not recorded as the operator's), `proof`. A row that fits none of them names no loss: it is INFO. A row that
 names more than one loss carries the first that applies in this order - `data`, `access`,
 `migration`, `race`, `decision`, `user`, `proof` - so a loss on the structure is never filed under
 behaviour.

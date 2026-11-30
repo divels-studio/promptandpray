@@ -59,8 +59,9 @@ THE FOLDER CONTRACT (checked mechanically by `plan-gate.js` - a breach is refuse
 - Scope names the outcome each ticket delivers and the files it touches (its Code Map); Acceptance
   names what the finished ticket must show. A `file:line` worklist, an enumerated test matrix and
   literal verify commands are not owed by a plan ticket - they are the Writer's at the ticket's
-  dispatch. Exact shapes - a field, a format, an interface - are owed only for a contract two
-  separately shipped parts must agree on. Who runs which check, in what order and against which
+  dispatch. Stable semantics - a field's meaning, a format, an interface - are owed for a contract
+  two separately shipped parts must agree on, and for a persistent-data, an authorization or an
+  external contract even when one ticket ships both halves; never internal shapes. Who runs which check, in what order and against which
   baseline is the project's test policy: cite it by one line (the TEST POLICY slot), never restate
   it in a ticket or in the index. A test's red-then-green proof is cited as `review.md` § Test
   quality and never widened (no red run per test, no per-test log or hash pair, no "every changed

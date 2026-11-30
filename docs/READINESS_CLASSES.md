@@ -10,12 +10,14 @@ seventeenth and the eighteenth were measured on consumer plans after a pass, as 
 named: a predicate whose NULL case nobody stated, and a replaced reader whose old contract nobody
 wrote down. Eighteen classes in all.
 
-The readiness brief `/pnp:plan` sends (`templates/briefs/readiness-codex.md`) cites this file: the
-auditor names the class of every finding by number. Classes 1, 10 and 14 are also what the research
-before a plan looks for - the consumers and adjacent contracts of every touched surface. The list
-grows with a release, never with a session.
+The readiness brief `/pnp:plan` sends (`templates/briefs/readiness-codex.md`) cites this file: where
+a class fits a material finding the auditor has already identified, it names the class by number.
+The classes are a vocabulary for such findings, not a list of questions to put to every ticket. The
+list grows with a release, never with a session.
 
-| # | class | the question to ask of every ticket |
+## Classes for material findings already identified
+
+| # | class | the question it names |
 |---|---|---|
 | 1 | unread consumer | Which code reads the column, permission, command or contract this ticket changes - and has every one of those readers been opened? A reader the project's compile or type-check step reports is a note. |
 | 2 | library or hook behavior asserted from memory | Is every claim about what a library or a hook does verified in its code (the installed package, the hook source), not in a document or in recollection? |
@@ -32,7 +34,7 @@ grows with a release, never with a session.
 | 13 | acceptance misses a risk-threshold item | Does every item of the risk threshold have an acceptance check that observes it? |
 | 14 | fix after a pass adds new surface | Does the revision after a pass only close the blockers it was handed, or does it open surface the previous pass never saw? |
 | 15 | the state that must stay true | Where a change can leave money, access or stored data materially wrong, does the plan name the state that must stay true? An explicit lock is owed only where the database's own guarantees (transaction, unique key, foreign key, an atomic conditional update) do not keep it. |
-| 16 | ticket cut | Is every ticket one shippable piece with one code commit, and is the plan one mission? Two tickets that are really one, or a plan that is really two missions, is a BLOCKER when one of them cannot ship alone without a loss - something the user or the data would lose; otherwise a note. |
+| 16 | ticket cut | Is every ticket one shippable piece with one code commit, and is the plan one mission? The cut is judged against the approved release boundary: tickets released together need not each ship alone, and a coordinated release does not by itself demand old / new coexistence. Two tickets that are really one, or a plan that is really two missions, is a BLOCKER when one of them cannot ship within that boundary without a loss - something the user or the data would lose; otherwise a note. |
 | 17 | NULL case of a boolean predicate | For every boolean predicate the plan adds or changes over a nullable column: does the plan name what the predicate yields when the column is NULL? |
 | 18 | replaced reader | When the plan replaces a reader - a query, an endpoint, a list - does it name the old reader's row contract, sort keys, search semantics and permission gate, and where the new one differs from each? |
 

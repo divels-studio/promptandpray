@@ -100,8 +100,10 @@ system-changing operation, the word for a paid pass - and every Writer brief car
 has already made; it is never the mechanism that extracts them, so what the COO decided stands in
 the brief before the first pass. A plan ticket owes no enumerated test matrix, no literal verify
 command and no `file:line` worklist: the Writer works them out at the ticket and the code review
-judges the result. Exact shapes - a CLI's modes and exit codes, a record's field shape - are owed
-only for a contract two separately shipped parts must agree on.
+judges the result. Stable semantics - a CLI's modes and exit codes, a record's field meaning - are
+owed for a contract two separately shipped parts must agree on, and for a persistent-data, an
+authorization or an external contract even when one ticket ships both halves; never with them a
+complete worklist or the internal shapes.
 
 Briefs, micro-rounds, and verdict contracts between the COO and the subagents are written in
 **plain engineering English**; `operator.language` applies only to the COO <-> operator
@@ -151,16 +153,15 @@ text must already be in the tree when the pass is dispatched - the review covers
 
 **The Reviewer verifies DECISIONS; it is not the mechanism that discovers factual errors.** A wrong
 path, line number, count, a command that does not exist, a claim about how an engine or a hook
-behaves are caught by the **fact-check gate** (`/pnp:review` Step 2b): a cheap read-only scan over
-the claims a diff relies on - one `sonnet` agent, or a `haiku` extraction of the claim list and a
-`sonnet` verification of it when the prose is long; on `Class: code` the cross-reference claims
-only - run BEFORE every diff pass above the scan tier, returning the false and unverifiable claims
-with `file:line` and a count line.
+behaves are caught by the **fact-check gate** (`/pnp:review` Step 2b), run BEFORE every diff pass
+above the scan tier over the claims a diff relies on - on `Class: code` the cross-reference claims
+only: deterministic checks first, the COO opening itself only the few claims its decision rests on,
+and where more than a handful remain a cheap read-only scan (one `sonnet` agent, or a `haiku`
+extraction of the claim list and a `sonnet` verification of it when the prose is long), returning
+the false and unverifiable claims with `file:line` and a count line.
 The COO fixes those, and only then dispatches the review. A plan gets no fact-check agent: its pass
 is guarded by the mechanical gate (`plan.md` § Plan readiness review). The gate guards the EXPENSIVE
-pass, whichever engine hosts it: only a reviewer on a scan-tier alias (`haiku`/`sonnet`) skips it.
-The skip is read off the tier ALIAS alone: a Claude reviewer pinned to an exact model id always gets
-the gate.
+pass, whichever engine hosts it: a reviewer on a scan-tier model (`haiku`/`sonnet`) skips it.
 
 ## Role boundaries
 

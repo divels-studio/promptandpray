@@ -240,12 +240,10 @@ not mention.
 
 ## Step 2b - Fact-check gate before every diff pass above the scan tier
 
-**Before dispatching any diff pass whose model is above the scan tier - a codex pass, or a
-claude reviewer on anything but a scan-tier alias: `opus`, `fable`, or ANY exact model id - the COO
-runs ONE cheap read-only scan agent over the PROSE of the diff.** An exact id (e.g.
-`claude-opus-5-5`) always counts as above the scan tier: PnP does not rank exact ids against the
-tiers, so it takes the safe direction and runs the gate. Such a pass costs the operator either
-external quota or top-tier tokens, and the Reviewer's job is to verify DECISIONS - not to discover
+**Before dispatching a diff pass above the scan tier, the facts the diff relies on are checked -
+deterministic checks first (a grep, a path that exists, a command run); the COO opens itself only
+the few claims its decision rests on; where more than a handful remain, one scan agent takes them.** Such a pass costs the
+operator either external quota or top-tier tokens, and the Reviewer's job is to verify DECISIONS - not to discover
 that a path, a line number, a count or a command in the text does not exist. Those are checkable by
 anything that can read the tree, and finding them at review price is the most expensive way to find
 them (`ticket.md` § The COO write boundary runs along artifact class, not size - "COO-authored text
@@ -259,7 +257,7 @@ the gate's. **Its suppression dual:** a prose delta of a few lines carrying no p
 sentence, a comment - is the COO's own first-hand read, recorded as one line in
 `<scratchDir>/<REF>-diff-review.md`; no agent is dispatched for it.
 
-**One agent for a short diff, two for a long one.** When the prose of the diff runs past roughly a
+**When a scan is warranted: one agent for a short diff, two for a long one.** When the prose of the diff runs past roughly a
 hundred claims, a `haiku` scan first EXTRACTS the claim list - one row per claim: the doc line, the
 claim shortened, the file it points at; no verification - and the `sonnet` scan below then verifies
 THAT LIST (handed to it under DOCUMENT in place of the diff), so the judgement runs over a list
@@ -287,15 +285,13 @@ DOCUMENT:
 The gate runs over a DIFF only. A plan gets no fact-check agent: its facts are the research's
 pointers, and its pass is guarded by the mechanical plan gate instead (Plan-readiness mode below).
 
-**Sampling breaks the contract.** An output that says "spot-checked", "deeply on", "the rest is
-fine" - or that carries no `CLAIMS:` line - is not a result: the same diff is re-dispatched, and
-the pass waits for it.
+**A sampled output settles only what it names.** An output that says "spot-checked", "deeply on",
+"the rest is fine" - or that carries no `CLAIMS:` line - settles only the rows it names; the COO reads
+the rest directly.
 
 Then: the COO fixes every FALSE row and closes every UNVERIFIABLE one, and **only then** dispatches
-the pass over the corrected tree. The gate may be skipped only when the reviewer itself runs on a
-scan-tier model (`haiku`/`sonnet`) - there is nothing more expensive than the gate to protect -
-and even then it is cheap enough to be worth running on a prose-heavy diff. That skip is read off a
-scan-tier ALIAS, never off an exact model id.
+the pass over the corrected tree. A reviewer on a scan-tier model (`haiku`/`sonnet`) needs no gate -
+there is nothing more expensive than the gate to protect.
 
 The fact-check agent is **not** a review: it returns no verdict, it is never counted as a pass, and
 it never replaces the Reviewer's pass.
@@ -333,7 +329,7 @@ the approval and the landing - is `/pnp:plan`. This mode is the pass itself, and
   `pass`/`pass-with-notes`/`fail`. A BLOCKER names a loss - the stage file's
   "A blocker names a loss", carried whole by the readiness brief; its class cell
   carries one loss word of that brief's OUTPUT SHAPE; INFO never causes a revision. The COO
-  reports the result by kind, never by its total (`plan.md` § Plan readiness review).
+  reports the result by kind (`plan.md` § Plan readiness review).
 - **One invocation = ONE pass**, and the pass economy reads the row unchanged: `$row.passes` is the
   ceiling (factory 2); `0` means no auditor, a configuration `/pnp:roles` prints as `no auditor`.
   Pass 1 rides the plan's standing word. Pass 2 runs only on the operator's own word, and only when

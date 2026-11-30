@@ -4,6 +4,76 @@ All notable changes to PromptAndPray (`pnp`) are recorded here. The format follo
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow strict
 `MAJOR.MINOR.PATCH` as enforced by `scripts/update/validate-payload.mjs`.
 
+## [0.3.28] - 2026-11-30
+
+The second cut: what 0.3.27 left standing that can still steer an auditor or a COO back to the old
+weight. Beside it stand three boundaries and a visual route for QA that the operator chose for this
+release. They are named as such below; each narrows a duty or replaces a stop, and none adds a pass,
+a gate or an agent. Migration `0053_cut-two` re-renders the core `ORCHESTRATOR.md` and three stage
+files and carries one `note`. Holes are named where a cut leaves one.
+
+### Changed
+
+- **One definition of a decision at readiness** - the readiness brief keeps "a choice that changes
+  what is saved, billed, disclosed, refused or available to the user" and loses "or what must the
+  Writer decide alone?" and the broad output wording.
+- **The readiness classes are a vocabulary, not an assignment** - `docs/READINESS_CLASSES.md`:
+  "Classes for material findings already identified"; class 16 judges the ticket cut against the
+  approved release boundary, and a coordinated release does not by itself demand old / new
+  coexistence (also `plan.md`).
+- **The delta form changes only the source scope** - the readiness brief: the assignment and its
+  threshold hold on a delta pass.
+- **Discovery by the change it protects** - the research brief and `ORCHESTRATOR.md` § COO owns broad
+  scans: the affected business path, and the consumers of a definition whose meaning changes and
+  that code outside the ticket's own files consumes (an exported helper, a stored or transmitted
+  shape, an access rule); the brief's `file:line` pointers stand where the Writer acts on such a
+  contract, not as an exhaustive list. Hole: a consumer of a definition that is not exported is
+  found by the tests or the code audit.
+- **The fact-check gate is proportional in work** - `/pnp:review` Step 2b and `ticket.md`: relied-on
+  facts are checked deterministically first (a grep, a path that exists, a command run); the COO
+  opens itself only the few claims its decision rests on, and one scan agent stays the instrument
+  for a longer list.
+- **`/pnp:plan` asks only what the operator alone can give** - a factual or feasibility unknown is
+  settled in the tree or at execution, unless it invalidates the plan; a business input or a material
+  choice is asked in Step 3's one conversation; the ticket cut inside an agreed deliverable is the
+  COO's and asks no new word (also `plan.md`).
+- **A skipped question pauses the work** - guard (b): a question the operator skipped is not "no
+  answer"; that work pauses and nothing of it is committed until he answers. It is a prohibition,
+  not a duty; "with no answer in the same session it is committed with the question recorded as
+  open" stays for an operator who is not there.
+- **Boundary: the Writer's files** (operator's dialog answer) - the Writer brief: an ordinary file
+  outside the Code Map that the outcome needs may be touched and is named in the hand-back; before a
+  file of another live workstream or an escalation boundary the Writer stops and hands back.
+- **Boundary: stable semantics** (operator's dialog answer) - `ticket.md`, `plan.md` check 5, the
+  planner brief: owed also for a persistent-data, an authorization or an external contract even when
+  one ticket ships both halves; never with them a complete worklist or internal shapes.
+- **Boundary: the ticket byte cap of a landed plan** (operator's dialog answer) -
+  `scripts/engine/plan-gate.js`: in a folder under `<plansDir>/active/`, a ticket the previous stamp
+  names is not held to the byte cap - it passed the cap in force when it was stamped; a ticket the
+  previous stamp does not name, every ticket of a folder with no previous stamp, and every ticket of
+  a draft are held to the current cap. The stamp is verified as before. Hole: a landed ticket may
+  grow past the cap through later edits; the cap shapes a plan while it is drafted.
+- **A visual route for QA** (operator's dialog answer) - `/pnp:qa`: a visual criterion needs no spec;
+  a screenshot (of a passing run where the runner keeps one, or one the COO or the operator took) or
+  a live look closes it, judged against the reference the brief names and never against taste - with
+  none named it is a note "no reference"; the same look is the evidence, compared by no other role;
+  a spec only for behaviour that needs browser-and-server proof. It creates no QA pass: an `E2E: no`
+  ticket's visual criteria close on the COO's own look or the operator's look at the close (also
+  `work.md`).
+
+### Removed
+
+- **The zero-INFO sentence** of the readiness brief - "a pass that returns zero INFO ... has
+  misfiled them".
+- **"Never by its total"** - `plan.md`, `/pnp:plan`, `/pnp:review`: the readiness result is reported
+  by kind, and a project whose own rule asks for the total reports it.
+- **The fact-check gate's re-dispatch on a sampled reply** (it now settles only the rows it names)
+  and **"an exact model id alone forces the gate"** - a reviewer on a scan-tier model skips it.
+- **The consumer grep for every changed definition** - none for a rename, a removal or a re-typing
+  the project's compile or type-check step reports, nor for a file-local definition.
+
+Retires local rules: plan.md § project additions: The ticket byte cap
+
 ## [0.3.27] - 2026-11-29
 
 A release that removes and narrows: it adds no obligation, gate, check, agent, dialog or

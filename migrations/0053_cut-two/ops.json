@@ -1,0 +1,16 @@
+{
+  "migration": "0053_cut-two",
+  "targetPluginVersion": "0.3.28",
+  "operations": [
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/ORCHESTRATOR.md", "region": null, "template": "templates/ORCHESTRATOR.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/work.md", "region": null, "template": "templates/doctrine/work.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/plan.md", "region": null, "template": "templates/doctrine/plan.md.tmpl" },
+    { "op": "rerender-managed-region", "file": ".claude/aiwf-native/doctrine/ticket.md", "region": null, "template": "templates/doctrine/ticket.md.tmpl" },
+    {
+      "op": "note",
+      "id": "cut-two-0-3-28",
+      "text": "0.3.28 finishes the cut of 0.3.27 and sets three boundaries the operator chose. The readiness brief keeps one definition of a decision - a choice that changes what is saved, billed, disclosed, refused or available to the user - and loses \"what must the Writer decide alone?\" and the zero-INFO sentence; its delta form changes only the source scope, the assignment and threshold holding. The readiness classes are a vocabulary for material findings already identified, not questions for every ticket; class 16 judges the ticket cut against the approved release boundary. The research and the dispatch discovery ask for the affected business path and the consumers of a definition whose meaning changes and that code outside the ticket consumes; a rename, a removal or a re-typing the compile step reports, and a file-local definition, owe none. The fact-check gate checks relied-on facts deterministically first, the COO opens only the few claims its decision rests on, and one scan agent takes a longer list; a sampled reply settles only what it names, with no re-dispatch, and an exact model id no longer forces a scan. /pnp:plan settles a factual or feasibility unknown in the tree or at execution and asks the operator only for a business input or a material choice, in one conversation; the ticket cut inside an agreed deliverable is the COO's. Guard (b): a question the operator skipped pauses that work and nothing of it is committed until he answers. The readiness report is by kind and no longer forbids the total. Boundaries: a Writer may touch an ordinary file the outcome needs and stops before another live workstream's file or an escalation boundary; stable semantics are owed for a persistent-data, authorization or external contract even when one ticket ships both halves; a landed plan's tickets that its previous stamp names are not held to a ticket byte cap lowered after the landing. QA: a visual criterion needs no spec - a screenshot or a live look against the reference the brief names closes it, with no new QA pass. This update re-renders ORCHESTRATOR.md and the stage files work.md, plan.md and ticket.md, each additions block carried.",
+      "docRefs": ["CHANGELOG.md", "skills/plan/SKILL.md", "skills/review/SKILL.md", "skills/qa/SKILL.md", "templates/briefs/readiness-codex.md", "templates/briefs/planner.md", "templates/briefs/research.md", "templates/briefs/writer-dispatch.md", "docs/READINESS_CLASSES.md", "scripts/engine/plan-gate.js"]
+    }
+  ]
+}

@@ -50,5 +50,6 @@
   { "id": "0049_selfcheck-posix-rows", "targetPluginVersion": "0.3.24" },
   { "id": "0050_audit-loss", "targetPluginVersion": "0.3.25" },
   { "id": "0051_audit-kinds", "targetPluginVersion": "0.3.26" },
-  { "id": "0052_cut", "targetPluginVersion": "0.3.27" }
+  { "id": "0052_cut", "targetPluginVersion": "0.3.27" },
+  { "id": "0053_cut-two", "targetPluginVersion": "0.3.28" }
 ]

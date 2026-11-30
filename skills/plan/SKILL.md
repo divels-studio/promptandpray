@@ -115,10 +115,11 @@ two agents contradict is verified by the COO with one Read before it is written 
 **The three questions, after the research.** The COO answers
 which real inputs exist, what must stay, what retires
 from the research (its "what already exists" and "unknowns" sections) and the recorded state of
-Step 1, and writes each answer with its pointer into `DECISIONS.md`. Only what stays unanswered goes
-to the operator, in ONE dialog (`ORCHESTRATOR.md` § How the COO speaks to the operator, rule 9),
-before Step 3. **Its suppression dual:** when every answer stands, ask nothing and cite where each
-one stands. The answers are data for the decisions, never a word to start.
+Step 1, and writes each answer with its pointer into `DECISIONS.md`. A factual or feasibility
+unknown is settled in the tree or at execution, unless it invalidates the plan; only a business
+input the tree cannot give goes to the operator, in Step 3's one conversation. **Its suppression
+dual:** when every answer stands, ask nothing and cite where each one stands. The answers are data
+for the decisions, never a word to start.
 
 ## Step 3 - Decisions
 
@@ -131,18 +132,19 @@ Write `<plansDir>/drafts/<ABBR>/DECISIONS.md` with the operator:
   `<X>/D-NN`, never restated. A decision this plan only records for a later one carries that plan's
   name, or `plan: deferred`.
 - `## Deferred` - what is consciously left out, each with the condition that brings it back.
-- `## Open Questions` - numbered. **An open question STOPS the skill here**: ask the operator (the
-  dialog of `ORCHESTRATOR.md` § How the COO speaks to the operator, rule 9) and continue only after every question is
-  answered and its answer is written as a decision. An unknown is never written down as an
-  assumption. Engineering choices are the COO's: they are decisions with a one-line why, never
-  questions.
+- `## Open Questions` - numbered: only a business input or a material choice the operator alone can
+  give. It is asked in the one conversation below and the skill waits until its answer is written as
+  a decision. A factual or feasibility unknown is no open question: it is settled in the tree, or
+  written down as left to execution with the lookup that settles it - unless it invalidates the
+  plan. Engineering choices are the COO's: they are decisions with a one-line why, never questions.
 
 **What the user sees - before the planner.** When the plan makes a choice that changes what is
 saved, billed, disclosed, refused or available to the user, the COO holds ONE conversation with the
-operator about those choices before the planner is dispatched, over the current screen or a
-concrete example. His answers are decisions carrying his words. A label, a column's place or the
+operator about those choices and the open questions before the planner is dispatched, over the
+current screen or a concrete example. His answers are decisions carrying his words. He agrees once
+what he receives: its cut into tickets is the COO's (Step 4) and asks him no new word. A label, a column's place or the
 reuse of an existing component is the Writer's and is not asked. **Its suppression dual:** a plan
-that makes no such choice asks nothing; a choice the operator already made in his own words for
+that makes no such choice and has no open question asks nothing; a choice the operator already made in his own words for
 this plan is cited, not asked again.
 
 When the section reads `None.`, go on.
@@ -155,8 +157,9 @@ filled. Pass NO `model` (the Writer's pin applies) and write NO `Ticket:` line: 
 yet, so the dispatch gate raises ONE dialog per planner dispatch - that click is the gate for a plan
 that does not exist yet, not a defect.
 
-Before the dispatch, fill the brief's `TICKET COUNT`: the COO decides the plan's ticket count from
-the roadmap entry's Size and the research - a decision with one reason, `<n> - <reason>` (an integer
+Before the dispatch, fill the brief's `TICKET COUNT`: the COO decides the plan's ticket count - the
+technical cut inside the deliverable the operator agreed - from the roadmap entry's Size and the
+research, a decision with one reason, `<n> - <reason>` (an integer
 1-99), or `default`. The planner copies it verbatim into the index as the line
 `Tickets: <n> - <reason>`, which the gate of Step 5 enforces; on `default` the index carries no
 such line and the cap is 3.
@@ -177,7 +180,8 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/engine/plan-gate.js" --stamp <plansDir>/draf
 It refuses and lists every problem while the folder breaks its contract (index, the declared ticket
 count - `Tickets: <n> - <reason>` in the index, 3 when there is none, a malformed line refused -
 the configured ticket byte cap per ticket - `plan.ticketByteCap`, factory 6,144, its header `Status:`
-line not counted - the six headings, every `D-NN` of this plan cited, cross-references, no bare open
+line not counted; a landed folder under `<plansDir>/active/` holds to it only the tickets its
+previous stamp does not name - the six headings, every `D-NN` of this plan cited, cross-references, no bare open
 item, Code Map paths that exist), and writes
 `<plansDir>/readiness/<ABBR>/stamp.json` otherwise.
 A refusal goes back to the live planner, the problem lines quoted. A gate refusal, a command that
@@ -254,7 +258,7 @@ its destination asked with the approval report.
 the cycle and goes to the operator with the numbers; a blocker born of added scope is named
 separately, never counted as carried.
 
-**The result is reported by kind, never by its total.** After a pass the COO tells the operator,
+**The result is reported by kind.** After a pass the COO tells the operator,
 in this order: the rows on the structure - `data`, `access`, `migration`, `race` - each in one
 clause; the product questions - the `decision` rows - which reach him as dialogs; the rows of
 behaviour and proof - `user`, `proof` - as one count, which the planner closes in the revision. A further pass is

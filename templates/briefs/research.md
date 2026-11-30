@@ -18,9 +18,11 @@ Return exactly these six sections, nothing else:
    A role is one short phrase; no line numbers in this table.
 2. **What the code does today** - numbered facts the plan's decisions will rest on, each with its
    `file:line` pointer, opened by you. A fact you did not open is not a fact: put it under 6.
-3. **Consumers and adjacent contracts** - for every surface the goal touches (a file, a column, a
-   command, a config key, a permission, a documented promise): who reads it, who writes it, which
-   tests or checks pin it, which other contract has to move with it. `file:line` each.
+3. **Consumers and adjacent contracts** - for the affected business path, and for every public,
+   data or access contract whose meaning the goal changes (an exported helper, a stored or
+   transmitted shape, a command, a config key, an access rule, a documented promise): who reads it,
+   who writes it, which tests or checks pin it, which other contract has to move with it. Broader
+   discovery only where a real change calls for it. `file:line` each.
 4. **What already exists** - what the repository already has for this goal, with `file:line`,
    before anything new is designed.
 5. **Paths touched without being named** - every path the goal reaches without naming it: other
