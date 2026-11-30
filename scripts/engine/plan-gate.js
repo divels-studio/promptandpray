@@ -35,7 +35,11 @@
  *                                       above the first `## ` heading; one line at most - a `Status:`
  *                                       line in the body counts); the cap is `plan.ticketByteCap` of
  *                                       <root>/.claude/aiwf-native/aiwf.config.json (an integer of at
- *                                       least 1024), and 6144 when that key or file cannot be read;
+ *                                       least 1024), and 6144 when that key or file cannot be read.
+ *                                       In a landed folder (<plansDir>/active/<ABBR>) a ticket the
+ *                                       previous stamp names in its `files` map is not held to the cap
+ *                                       (it passed the cap in force when stamped; a later edit is seen
+ *                                       through stamp-mismatch); a draft and a new ticket always are;
  *   field-missing:<file>:<field>        a ticket without one of the six column-0 headings `## Outcome`,
  *                                       `## Scope`, `## Acceptance`, `## Risk threshold`,
  *                                       `## Stop condition`, `## Verify` (case-sensitive);
@@ -453,6 +457,27 @@ function ticketByteCap(root) {
 }
 
 /**
+ * The ticket files the PREVIOUS stamp names - the keys of its `files` map, as it stands on disk
+ * before this run - for a LANDED folder (`<plansDir>/active/<ABBR>`) only: such a ticket passed the
+ * byte cap in force when it was stamped, so lowering `plan.ticketByteCap` later does not refuse it.
+ * Any other folder (a draft), a missing or unparseable stamp, or a stamp without a `files` object is
+ * the empty set - every ticket is then held to the cap (the stricter direction).
+ */
+function stampedTicketNames(model) {
+  if (path.basename(path.dirname(model.abs)) !== 'active') return new Set();
+  try {
+    const raw = readFileText(stampPathOf(model));
+    if (raw === null) return new Set();
+    const s = JSON.parse(stripBom(raw));
+    const files = s !== null && typeof s === 'object' && !Array.isArray(s) ? s.files : null;
+    if (files === null || typeof files !== 'object' || Array.isArray(files)) return new Set();
+    return new Set(Object.keys(files));
+  } catch (e) {
+    return new Set();
+  }
+}
+
+/**
  * The ticket cap the index declares: the FIRST line of the index that starts `Tickets:` at column 0
  * outside fenced blocks, read as `Tickets: <n> - <reason>`. Returns { cap, declared: true } for a
  * well-formed line, { cap: MAX_TICKETS, declared: false } when there is no such line (or no index),
@@ -536,6 +561,7 @@ function examine(folderArg, root, withStamp) {
   }
   const model = readFolder(abs);
   const byteCap = ticketByteCap(root);
+  const capExempt = stampedTicketNames(model);
 
   if (model.index === null) add('index-missing', `the folder has no regular file ${model.indexName}`);
   const ticketCap = declaredTicketCap(model);
@@ -548,7 +574,7 @@ function examine(folderArg, root, withStamp) {
   }
   for (const t of model.tickets) {
     const bytes = countedTicketBytes(t);
-    if (bytes > byteCap) add(`ticket-over-bytes:${t.rel}`, `${t.rel} is ${bytes} bytes of LF-normalised UTF-8, its header Status: line not counted - the cap is ${byteCap}`);
+    if (bytes > byteCap && !capExempt.has(t.rel)) add(`ticket-over-bytes:${t.rel}`, `${t.rel} is ${bytes} bytes of LF-normalised UTF-8, its header Status: line not counted - the cap is ${byteCap}`);
     const headings = new Set(t.lines.filter((l, i) => !t.mask[i]).map((l) => l.replace(/[ \t]+$/, '')));
     for (const f of TICKET_FIELDS) {
       if (!headings.has(`## ${f}`)) add(`field-missing:${t.rel}:${f}`, `${t.rel} has no "## ${f}" heading at its first column`);

@@ -5463,8 +5463,14 @@ function sectionShWrappers(tmpRoot) {
 // key gone), and M27/M28 for the stamp's own scope. The seven negative controls of the contract are
 // M11 (a decision nothing cites), M17 (a cross-reference that does not resolve), M12 (another plan's decision not demanded),
 // M26 (a stamp that does not match), M21 (a cited decision changed after the stamp), M5 (a fourth
-// ticket) and M7 (a ticket over the byte cap). The sabotage controls come ON TOP of that: each
-// patches ONE branch of a copy of the checker and its named case must turn red, and ctl-1/2/3/6 cover
+// ticket) and M7 (a ticket over the byte cap). The byte-cap refusals M7, M44, M46, M47 and their
+// passing twins M8, M43, M45 run on the DRAFT copy of the fixture (PG_DRAFT), because in the landed
+// folder a ticket the previous stamp names is not held to the cap (a twin left there would pass under
+// any byte count and leave ctl-8, ctl-31, ctl-cap-config vacuous). L1-L5 cover that rule in the
+// landed folder (L1 a named ticket re-stamped past the cap passes, L2 a new ticket and L3 a
+// never-stamped folder are refused, L5 a named ticket edited past the cap is seen as stamp-mismatch
+// alone) and L4 its draft side, which ctl-cap-landed sabotages. The sabotage controls come ON TOP
+// of that: each patches ONE branch of a copy of the checker and its named case must turn red, and ctl-1/2/3/6 cover
 // the wiring in the wrappers and in Gate 2, which no pair of inputs can see. The ids are written into
 // the check names, because `check` has no id parameter.
 const PLAN_GATE = path.join(PLUGIN_ROOT, 'scripts', 'engine', 'plan-gate.js');
@@ -5473,6 +5479,18 @@ const PG_ARCHIVE = 'docs/backlogs/archive/001_PLAN_OLD_2026-01-01';
 const PG_STAMP = 'docs/backlogs/readiness/FIX/stamp.json';
 const PG_TICKET = `${PG_FOLDER}/tickets/FIX-001.md`;
 const PG_INDEX = `${PG_FOLDER}/PLAN_FIX.md`;
+// The DRAFT copy of the fixture (M7, M8, M43-M47, L4), copied after the stamp: the same folder under
+// drafts/, so the byte cap holds every ticket; its plansDir is the same, so its stamp is PG_STAMP too.
+const PG_DRAFT = 'docs/backlogs/drafts/FIX';
+const PG_DRAFT_TICKET = `${PG_DRAFT}/tickets/FIX-001.md`;
+const pgCopyTree = (from, to) => {
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    if (e.isDirectory()) pgCopyTree(path.join(from, e.name), path.join(to, e.name));
+    else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name));
+  }
+};
+const pgToDraft = (at) => pgCopyTree(at(PG_FOLDER), at(PG_DRAFT));
 const PG_FIELDS = ['Outcome', 'Scope', 'Acceptance', 'Risk threshold', 'Stop condition', 'Verify'];
 // The index cites D-02 and nothing else; the ticket cites D-01 and the archived OLD/D-01;
 // DECISIONS.md cross-references FIX/D-01; D-03 belongs to plan OTH and nothing cites it.
@@ -5638,10 +5656,11 @@ function planGateCases() {
     { id: 'M6', label: 'three ticket files plus tickets/notes.md (outside the ticket grammar) -> exactly stamp-mismatch (not counted, not checked as a ticket, but inside the contract)',
       after: (put) => { for (const n of ['002', '003']) put(`${PG_FOLDER}/tickets/FIX-${n}.md`, pgTicketText()); put(`${PG_FOLDER}/tickets/notes.md`, 'free notes\n'); },
       expect: exactly('stamp-mismatch') },
-    { id: 'M7', label: '(vii) the ticket padded to 6,145 bytes -> exactly ticket-over-bytes:tickets/FIX-001.md and stamp-mismatch',
-      after: (put) => put(PG_TICKET, pgTicketOfBytes(6145)), expect: exactly(`ticket-over-bytes:${T}`, 'stamp-mismatch') },
-    { id: 'M8', label: 'the ticket at exactly 6,144 LF bytes, written with CRLF line endings (more bytes on disk), stamped -> valid (the passing twin of M7)',
-      before: (put) => put(PG_TICKET, pgTicketOfBytes(6144).replace(/\n/g, '\r\n')), expect: valid },
+    { id: 'M7', label: '(vii) the DRAFT copy, its ticket padded to 6,145 bytes -> exactly ticket-over-bytes:tickets/FIX-001.md and stamp-mismatch',
+      after: (put, at) => { pgToDraft(at); put(PG_DRAFT_TICKET, pgTicketOfBytes(6145)); }, args: () => ['--check', PG_DRAFT],
+      expect: exactly(`ticket-over-bytes:${T}`, 'stamp-mismatch') },
+    { id: 'M8', label: 'the DRAFT copy, its ticket at exactly 6,144 LF bytes, written with CRLF line endings (more bytes on disk), stamped -> valid (the passing twin of M7)',
+      before: (put) => put(PG_TICKET, pgTicketOfBytes(6144).replace(/\n/g, '\r\n')), after: (put, at) => pgToDraft(at), args: () => ['--check', PG_DRAFT], expect: valid },
     { id: 'M9', label: 'the "## Verify" heading removed -> exactly field-missing:tickets/FIX-001.md:Verify and stamp-mismatch',
       after: (put) => put(PG_TICKET, pgTicketText({ fields: PG_FIELDS.filter((f) => f !== 'Verify') })),
       expect: exactly(`field-missing:${T}:Verify`, 'stamp-mismatch') },
@@ -5731,22 +5750,46 @@ function planGateCases() {
       args: briefPlanClass, input: pgSetLine(PG_BRIEF, 'Class', 'Class: code'), expect: exactly('class-not-plan') },
     { id: 'M42', label: 'brief mode, PLAN names the index FILE of the folder -> exactly plan-folder-required',
       args: brief, input: pgSetLine(PG_BRIEF, 'PLAN', `PLAN: ${PG_FOLDER}/PLAN_FIX.md`), expect: exactly('plan-folder-required') },
-    { id: 'M43', label: 'the ticket at exactly 6,144 bytes plus a header "Status:" line after its title, stamped -> valid (the header Status: line is not counted)',
-      before: (put) => put(PG_TICKET, pgTicketOfBytes(6144).replace('\n', '\nStatus: open\n')), expect: valid },
-    { id: 'M44', label: 'a 6,145-byte ticket whose "Status:" line sits below its first "## " heading -> exactly ticket-over-bytes:tickets/FIX-001.md and stamp-mismatch (a body Status: line counts)',
-      after: (put) => put(PG_TICKET, pgTicketOfBytes(6145, pgTicketText({ extra: ['Status: open', ''] }))),
-      expect: exactly(`ticket-over-bytes:${T}`, 'stamp-mismatch') },
+    { id: 'M43', label: 'the DRAFT copy, its ticket at exactly 6,144 bytes plus a header "Status:" line after its title, stamped -> valid (the header Status: line is not counted)',
+      before: (put) => put(PG_TICKET, pgTicketOfBytes(6144).replace('\n', '\nStatus: open\n')), after: (put, at) => pgToDraft(at), args: () => ['--check', PG_DRAFT], expect: valid },
+    { id: 'M44', label: 'the DRAFT copy with a 6,145-byte ticket whose "Status:" line sits below its first "## " heading -> exactly ticket-over-bytes:tickets/FIX-001.md and stamp-mismatch (a body Status: line counts)',
+      after: (put, at) => { pgToDraft(at); put(PG_DRAFT_TICKET, pgTicketOfBytes(6145, pgTicketText({ extra: ['Status: open', ''] }))); },
+      args: () => ['--check', PG_DRAFT], expect: exactly(`ticket-over-bytes:${T}`, 'stamp-mismatch') },
     // The cap is the project's plan.ticketByteCap. Each case stamps a 7,000-byte ticket under a
     // configured 7168, so only the config moves after the stamp - it is not a contract file, and the
     // token set stays the one ticket-over-bytes; the message must name the cap in force.
-    { id: 'M45', label: 'plan.ticketByteCap 7168 in the project config, a 7,000-byte ticket, stamped -> valid (the configured cap is in force)',
-      before: (put) => { put(PG_CONFIG, pgCapConfig(7168)); put(PG_TICKET, pgTicketOfBytes(7000)); }, expect: valid },
-    { id: 'M46', label: 'the same stamped folder with the key removed from the config -> exactly ticket-over-bytes:tickets/FIX-001.md, the message naming the cap 6144 (the default applies)',
+    { id: 'M45', label: 'the DRAFT copy under plan.ticketByteCap 7168 in the project config, a 7,000-byte ticket, stamped -> valid (the configured cap is in force)',
+      before: (put) => { put(PG_CONFIG, pgCapConfig(7168)); put(PG_TICKET, pgTicketOfBytes(7000)); }, after: (put, at) => pgToDraft(at), args: () => ['--check', PG_DRAFT], expect: valid },
+    { id: 'M46', label: 'the DRAFT copy of the same stamped folder with the key removed from the config -> exactly ticket-over-bytes:tickets/FIX-001.md, the message naming the cap 6144 (the default applies)',
       before: (put) => { put(PG_CONFIG, pgCapConfig(7168)); put(PG_TICKET, pgTicketOfBytes(7000)); },
-      after: (put) => put(PG_CONFIG, pgCapConfig(undefined)), expect: (r) => exactly(`ticket-over-bytes:${T}`)(r) && r.stdout.includes('the cap is 6144') },
-    { id: 'M47', label: 'plan.ticketByteCap 512 (below the minimum 1024) -> exactly ticket-over-bytes:tickets/FIX-001.md, the message naming the cap 6144 (the default applies, not 512)',
+      after: (put, at) => { pgToDraft(at); put(PG_CONFIG, pgCapConfig(undefined)); }, args: () => ['--check', PG_DRAFT],
+      expect: (r) => exactly(`ticket-over-bytes:${T}`)(r) && r.stdout.includes('the cap is 6144') },
+    { id: 'M47', label: 'the DRAFT copy under plan.ticketByteCap 512 (below the minimum 1024) -> exactly ticket-over-bytes:tickets/FIX-001.md, the message naming the cap 6144 (the default applies, not 512)',
       before: (put) => { put(PG_CONFIG, pgCapConfig(7168)); put(PG_TICKET, pgTicketOfBytes(7000)); },
-      after: (put) => put(PG_CONFIG, pgCapConfig(512)), expect: (r) => exactly(`ticket-over-bytes:${T}`)(r) && r.stdout.includes('the cap is 6144') },
+      after: (put, at) => { pgToDraft(at); put(PG_CONFIG, pgCapConfig(512)); }, args: () => ['--check', PG_DRAFT],
+      expect: (r) => exactly(`ticket-over-bytes:${T}`)(r) && r.stdout.includes('the cap is 6144') },
+    // The landed folder (L1-L5): a ticket the PREVIOUS stamp names is not held to the byte cap in
+    // active/ - it passed the cap in force when it was stamped; a new ticket, a never-stamped folder
+    // and a draft are held to it, and a later edit of a named ticket is still seen through the stamp.
+    { id: 'L1', label: 'the stamped landed folder, its named ticket padded to 6,145 bytes and RE-STAMPED -> --stamp exit 0, then --check exit 0 (a ticket the previous stamp names is not held to the cap)',
+      run: (gate, dir) => {
+        writePlanFixture(dir, { stamp: true });
+        pgPut(dir)(PG_TICKET, pgTicketOfBytes(6145));
+        const s = pgCli(gate, ['--stamp', PG_FOLDER], '', dir);
+        const c = pgCli(gate, ['--check', PG_FOLDER], '', dir);
+        return { ok: s.status === 0 && s.stdout === `plan-gate: stamped ${PG_STAMP}\n` && valid(c),
+          detail: `stamp exit ${s.status}: ${firstLine(s.stdout || s.stderr)}; check exit ${c.status}; tokens ${[...s.tokens, ...c.tokens].join(', ') || '(none)'}`,
+          tokens: [...s.tokens, ...c.tokens] };
+      } },
+    { id: 'L2', label: 'the stamped landed folder plus a NEW tickets/FIX-002.md of 6,145 bytes (not named by the previous stamp) -> exactly ticket-over-bytes:tickets/FIX-002.md and stamp-mismatch',
+      after: (put) => put(`${PG_FOLDER}/tickets/FIX-002.md`, pgTicketOfBytes(6145)), expect: exactly('ticket-over-bytes:tickets/FIX-002.md', 'stamp-mismatch') },
+    { id: 'L3', label: 'the landed folder with NO stamp and a 6,145-byte ticket -> exactly ticket-over-bytes:tickets/FIX-001.md and stamp-missing',
+      stamp: false, after: (put) => put(PG_TICKET, pgTicketOfBytes(6145)), expect: exactly(`ticket-over-bytes:${T}`, 'stamp-missing') },
+    { id: 'L4', label: 'the DRAFT copy, a previous stamp naming its ticket, the ticket padded to 6,145 bytes -> exactly ticket-over-bytes:tickets/FIX-001.md and stamp-mismatch (the exemption is for landed folders only)',
+      after: (put, at) => { pgToDraft(at); put(PG_DRAFT_TICKET, pgTicketOfBytes(6145)); }, args: () => ['--check', PG_DRAFT],
+      expect: exactly(`ticket-over-bytes:${T}`, 'stamp-mismatch') },
+    { id: 'L5', label: 'the landed folder, its named ticket edited past the cap after the stamp, NOT re-stamped -> exactly stamp-mismatch (the damage is seen through the stamp, no ticket-over-bytes)',
+      after: (put) => put(PG_TICKET, pgTicketOfBytes(6145)), expect: exactly('stamp-mismatch') },
     // The declared ticket count: `Tickets: <n> - <reason>` right under the index title. A passing case
     // stamps the declaration with its tickets; a refusing one damages the stamped folder, so its token
     // set carries stamp-mismatch. Every malformed case holds FOUR tickets: fallen back to 3 it would add
@@ -6074,6 +6117,7 @@ function sectionPlanGate(tmpRoot) {
     { id: 'ctl-cap-config', target: 'M45', label: 'the config reader returning MAX_TICKET_BYTES always (plan.ticketByteCap ignored)', from: CAP_READ, to: 'return MAX_TICKET_BYTES;' },
     { id: 'ctl-cap-fallback', target: 'M46', label: 'an absent or unusable key loosening the cap to 1 MiB instead of falling back to 6144', from: CAP_READ, to: 'return Number.isInteger(v) && v >= MIN_TICKET_BYTES ? v : 1048576;' },
     { id: 'ctl-cap-min', target: 'M47', label: 'the minimum 1024 dropped from the reader (512 accepted)', from: CAP_READ, to: 'return Number.isInteger(v) && v >= 1 ? v : MAX_TICKET_BYTES;' },
+    { id: 'ctl-cap-landed', target: 'L4', label: 'the stamped-ticket exemption applied to every folder, not only active/ (a draft exempted)', from: "if (path.basename(path.dirname(model.abs)) !== 'active') return new Set();", to: 'if (false) return new Set();' },
     // The declared ticket count (M48-M56): one branch of declaredTicketCap or of the cap check, or one
     // term of the TICKETS_DECL grammar, each.
     { id: 'ctl-decl-default', target: 'M48', label: 'the declared-count reader returning the default 3 always (the "Tickets:" line ignored)', from: 'if (model.index === null) return { cap: MAX_TICKETS, declared: false };', to: 'return { cap: MAX_TICKETS, declared: false };' },
